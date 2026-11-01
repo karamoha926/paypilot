@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { formatCents } from "@/lib/money";
 import { getInvoiceTiming, todayInParis } from "@/lib/invoices/dates";
 import { formatDateFr, libelleEcheance } from "@/lib/invoices/affichage";
+import BoutonPayee from "./bouton-payee";
 
 type LigneFacture = {
   id: string;
@@ -58,6 +59,10 @@ function CarteFacture({ f }: { f: Facture }) {
           Échéance : {formatDateFr(f.echeance)}
         </span>
       </div>
+      <BoutonPayee
+        invoiceId={f.id}
+        description={`la facture ${f.numero} de ${f.nom}`}
+      />
     </li>
   );
 }
