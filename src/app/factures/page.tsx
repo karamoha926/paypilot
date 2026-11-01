@@ -59,6 +59,14 @@ function CarteFacture({ f }: { f: Facture }) {
           Échéance : {formatDateFr(f.echeance)}
         </span>
       </div>
+      {f.direction === "a_encaisser" && (
+        <Link
+          href={`/factures/relance?facture=${f.id}`}
+          className="mt-3 flex h-12 w-full items-center justify-center rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700"
+        >
+          Envoyer la relance
+        </Link>
+      )}
       <BoutonPayee
         invoiceId={f.id}
         description={`la facture ${f.numero} de ${f.nom}`}
