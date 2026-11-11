@@ -7,9 +7,15 @@ import { formatCents } from "@/lib/money";
 import { estUuid } from "@/lib/uuid";
 import { getInvoiceTiming, todayInParis } from "@/lib/invoices/dates";
 import { libelleEcheance } from "@/lib/invoices/affichage";
-import { MODELES_PAR_DEFAUT, rendreEmail } from "@/lib/reminders/modeles";
+import {
+  MODELES_PAR_DEFAUT,
+  rendreEmail,
+  type PalierClient,
+} from "@/lib/reminders/modeles";
 import { LIBELLES_PALIERS, palierSuggere } from "@/lib/reminders/palier";
+import { lireConfigEnvoi } from "@/lib/email/envoi";
 import { enregistrerEmailClient } from "./actions";
+import BoutonEnvoi from "./bouton-envoi";
 
 type Contact = { name: string; email: string | null };
 type Ligne = {
@@ -21,11 +27,35 @@ type Ligne = {
   status: string;
   contacts: Contact | Contact[] | null;
 };
+type LigneRelance = {
+  step: string;
+  status: string;
+  sent_at: string | null;
+  created_at: string;
+  to_email: string | null;
+  is_test: boolean;
+  error_message: string | null;
+};
 type Params = Promise<{ facture?: string; erreur?: string }>;
 
 const CARTE = "rounded-2xl bg-white p-5 shadow-sm";
 const BOUTON_SECONDAIRE =
   "flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50";
+
+const LIBELLES_STATUT: Record<string, string> = {
+  a_valider: "À valider",
+  envoi_en_cours: "Envoi en cours",
+  envoyee: "Envoyée",
+  echec: "Échec",
+  annulee: "Annulée",
+};
+
+const formatHorodatage = new Intl.DateTimeFormat("fr-FR", {
+  timeZone: "Europe/Paris",
+  dateStyle: "short",
+  timeStyle: "short",
+});
+const quand = (iso: string) => formatHorodatage.format(new Date(iso));
 
 function Message({ titre, texte }: { titre: string; texte: string }) {
   return (
@@ -115,7 +145,9 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
     .eq("owner_id", auth.user.id)
     .maybeSingle();
 
-  const contact = Array.isArray(ligne.contacts) ? ligne.contacts[0] : ligne.contacts;
+  const contact = Array.isArray(ligne.contacts)
+    ? ligne.contacts[0]
+    : ligne.contacts;
   const destinataire = contact?.email ?? null;
 
   const email = rendreEmail(MODELES_PAR_DEFAUT[palier], {
@@ -125,6 +157,20 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
     dueDate: ligne.due_date,
     entreprise: entreprise?.name ?? "Mon entreprise",
   });
+
+  const { data: lignesRelances } = await supabase
+    .from("reminders")
+    .select("step, status, sent_at, created_at, to_email, is_test, error_message")
+    .eq("invoice_id", ligne.id)
+    .order("created_at", { ascending: false });
+  const historique = (lignesRelances ?? []) as unknown as LigneRelance[];
+  const courant = historique.find((r) => r.step === palier);
+  const modeTest = lireConfigEnvoi().mode === "test";
+
+  const peutEnvoyer =
+    destinataire !== null &&
+    courant?.status !== "envoyee" &&
+    courant?.status !== "envoi_en_cours";
 
   const messageErreur =
     erreur === "email"
@@ -200,16 +246,78 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5">
-        <p className="text-base text-slate-700">
-          Aucun email n&apos;a été envoyé. L&apos;envoi réel n&apos;est pas encore
-          activé : il demande de configurer un service d&apos;envoi, ce que nous
-          ferons à la prochaine partie.
+      {modeTest && (
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
+          <p className="text-base text-[#0f1f3d]">
+            <strong>Mode test activé :</strong> la relance sera envoyée
+            uniquement à votre adresse de test. Le client ne recevra rien.
+          </p>
+        </div>
+      )}
+
+      {courant?.status === "envoyee" ? (
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+          <p className="text-lg font-bold text-emerald-800">✓ Relance envoyée</p>
+          <p className="mt-1 text-base text-[#0f1f3d]">
+            {courant.sent_at ? quand(courant.sent_at) : ""}
+            {courant.is_test
+              ? " (envoi de test : le client n'a rien reçu)"
+              : ""}
+          </p>
+        </div>
+      ) : courant?.status === "envoi_en_cours" ? (
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
+          <p className="text-base text-[#0f1f3d]">
+            Un envoi est en cours ou a été interrompu. Ne renvoyez pas ce
+            message sans vérifier l&apos;historique ci-dessous.
+          </p>
+        </div>
+      ) : destinataire ? (
+        <BoutonEnvoi
+          invoiceId={ligne.id}
+          destinataire={destinataire}
+          modeTest={modeTest}
+        />
+      ) : (
+        <p className="text-base text-slate-600">
+          Enregistrez d&apos;abord l&apos;adresse email du client pour pouvoir
+          envoyer la relance.
         </p>
-      </div>
+      )}
+
+      {historique.length > 0 && (
+        <div className={CARTE}>
+          <h2 className="text-lg font-bold text-[#0f1f3d]">
+            Historique des relances
+          </h2>
+          <ul className="mt-3 space-y-3">
+            {historique.map((r) => (
+              <li
+                key={`${r.step}-${r.created_at}`}
+                className="rounded-xl border border-slate-200 p-3"
+              >
+                <p className="text-base font-semibold text-[#0f1f3d]">
+                  {LIBELLES_PALIERS[r.step as PalierClient] ?? r.step}
+                </p>
+                <p className="text-sm text-slate-600">
+                  {LIBELLES_STATUT[r.status] ?? r.status} ·{" "}
+                  {quand(r.sent_at ?? r.created_at)}
+                  {r.is_test ? " · Test" : ""}
+                </p>
+                {r.to_email && (
+                  <p className="text-sm text-slate-500">Pour : {r.to_email}</p>
+                )}
+                {r.status === "echec" && r.error_message && (
+                  <p className="mt-1 text-sm text-red-700">{r.error_message}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <Link href="/factures" className={BOUTON_SECONDAIRE}>
-        Annuler
+        {peutEnvoyer ? "Annuler" : "Retour à mes factures"}
       </Link>
     </div>
   );
