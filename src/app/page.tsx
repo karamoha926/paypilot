@@ -16,6 +16,7 @@ import {
   type FactureTableau,
 } from "@/lib/dashboard/calcul";
 import { libelleFacturesImpayees } from "@/lib/dashboard/libelles";
+import ARelancer from "./a-relancer";
 
 type Ligne = {
   id: string;
@@ -235,6 +236,8 @@ async function Contenu() {
           )}
         </div>
 
+        <ARelancer />
+
         <section className={CARTE}>
           <h2 className="text-xl font-bold text-[#0f1f3d]">
             Factures en retard
@@ -301,6 +304,8 @@ async function Contenu() {
           </p>
         )}
       </div>
+
+      <ARelancer />
 
       <BlocFournisseurs bilan={tableau.aPayer} />
       <Actions avecListe />
