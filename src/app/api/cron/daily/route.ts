@@ -3,6 +3,10 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { todayInParis } from "@/lib/invoices/dates";
 import { verifierSecretCron } from "@/lib/daily/auth";
 import { executerTacheQuotidienne } from "@/lib/daily/executer";
+import {
+  envoyerRecapsDuJour,
+  type ResumeRecaps,
+} from "@/lib/daily/recap-envoi";
 
 export async function GET(request: Request) {
   if (
@@ -15,11 +19,25 @@ export async function GET(request: Request) {
   }
 
   try {
-    const resume = await executerTacheQuotidienne(
-      createAdminClient(),
-      todayInParis()
-    );
-    return NextResponse.json(resume);
+    const admin = createAdminClient();
+    const today = todayInParis();
+
+    const preparation = await executerTacheQuotidienne(admin, today);
+
+    // Le récapitulatif est indépendant de la préparation : s'il échoue,
+    // les relances préparées restent valables.
+    let recaps: ResumeRecaps | { erreur: string };
+    try {
+      recaps = await envoyerRecapsDuJour(admin, today);
+    } catch (erreur) {
+      console.error(
+        "Erreur des récapitulatifs :",
+        erreur instanceof Error ? erreur.message.slice(0, 200) : "inconnue"
+      );
+      recaps = { erreur: "Les récapitulatifs ont échoué." };
+    }
+
+    return NextResponse.json({ ...preparation, recaps });
   } catch (erreur) {
     console.error(
       "Erreur de la tâche quotidienne :",
