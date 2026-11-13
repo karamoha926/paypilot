@@ -67,6 +67,12 @@ function CarteFacture({ f }: { f: Facture }) {
           Envoyer la relance
         </Link>
       )}
+      <Link
+        href={`/factures/modifier?facture=${f.id}`}
+        className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+      >
+        Modifier
+      </Link>
       <BoutonPayee
         invoiceId={f.id}
         description={`la facture ${f.numero} de ${f.nom}`}
