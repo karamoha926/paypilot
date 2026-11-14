@@ -6,6 +6,7 @@ import { estUuid } from "@/lib/uuid";
 import { getInvoiceTiming, todayInParis } from "@/lib/invoices/dates";
 import { MODELES_PAR_DEFAUT, rendreEmail } from "@/lib/reminders/modeles";
 import { palierSuggere } from "@/lib/reminders/palier";
+import { chargerModele } from "@/lib/reminders/modele-entreprise";
 import { envoyerEmail, lireConfigEnvoi } from "@/lib/email/envoi";
 
 export type ResultatRelance = { ok: boolean; message: string };
@@ -77,7 +78,14 @@ export async function envoyerRelance(
     .eq("owner_id", auth.user.id)
     .maybeSingle();
 
-  const email = rendreEmail(MODELES_PAR_DEFAUT[palier], {
+  const modele = await chargerModele(supabase, palier);
+  if (!modele) {
+    return refus(
+      "Impossible de charger votre modèle de message. Réessayez dans un instant."
+    );
+  }
+
+  const email = rendreEmail(modele, {
     client: contact.name,
     montantCents: facture.amount_cents,
     numero: facture.number,

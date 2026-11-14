@@ -7,6 +7,7 @@ import {
 } from "@/lib/reminders/planning";
 import type { InvoiceStatus } from "@/lib/invoices/dates";
 import type { Direction } from "@/lib/invoices/validation";
+import { paliersActifsDepuis } from "@/lib/reminders/personnalisation";
 
 /**
  * Exécution de la tâche du matin, entreprise par entreprise.
@@ -161,7 +162,22 @@ async function calculerPlan(
     }
   }
 
-  return planifierJournee(factures, relances, today);
+  // Paliers désactivés par l'entreprise : ils ne sont ni préparés ni remplacés.
+  const { data: desactives, error: erreurPaliers } = await admin
+    .from("email_templates")
+    .select("step")
+    .eq("company_id", companyId)
+    .eq("enabled", false);
+  if (erreurPaliers) {
+    throw new Error(
+      `Lecture des paliers impossible (${erreurPaliers.code ?? "inconnu"})`
+    );
+  }
+  const actifs = paliersActifsDepuis(
+    (desactives ?? []).map((d) => (d as { step: string }).step)
+  );
+
+  return planifierJournee(factures, relances, today, actifs);
 }
 
 async function appliquerPlan(

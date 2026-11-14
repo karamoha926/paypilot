@@ -15,6 +15,7 @@ import {
 import { LIBELLES_PALIERS, palierSuggere } from "@/lib/reminders/palier";
 import { lireConfigEnvoi } from "@/lib/email/envoi";
 import { enregistrerEmailClient } from "./actions";
+import { chargerModele } from "@/lib/reminders/modele-entreprise";
 import BoutonEnvoi from "./bouton-envoi";
 
 type Contact = { name: string; email: string | null };
@@ -150,7 +151,17 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
     : ligne.contacts;
   const destinataire = contact?.email ?? null;
 
-  const email = rendreEmail(MODELES_PAR_DEFAUT[palier], {
+  const modele = await chargerModele(supabase, palier);
+  if (!modele) {
+    return (
+      <Message
+        titre="Message indisponible"
+        texte="Impossible de charger votre modèle de message. Réessayez dans un instant."
+      />
+    );
+  }
+
+  const email = rendreEmail(modele, {
     client: contact?.name ?? "",
     montantCents: ligne.amount_cents,
     numero: ligne.number,

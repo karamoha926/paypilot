@@ -4,7 +4,7 @@ import {
   type InvoiceTiming,
 } from "@/lib/invoices/dates";
 import type { Direction } from "@/lib/invoices/validation";
-import type { PalierClient } from "./modeles";
+import { PALIERS_CLIENT, type PalierClient } from "./modeles";
 
 /**
  * Le "cerveau" de la tâche du matin : décide quoi faire, sans rien écrire
@@ -43,6 +43,8 @@ export type PlanJournee = {
 
 export type PalierAutomatique = PalierClient | "arret" | null;
 
+const TOUS_LES_PALIERS: ReadonlySet<PalierClient> = new Set(PALIERS_CLIENT);
+
 /** Palier atteint aujourd'hui par une facture à encaisser. */
 export function palierAutomatique(timing: InvoiceTiming): PalierAutomatique {
   switch (timing.state) {
@@ -62,7 +64,9 @@ export function palierAutomatique(timing: InvoiceTiming): PalierAutomatique {
 export function planifierJournee(
   factures: FacturePlan[],
   relances: RelancePlan[],
-  today: string
+  today: string,
+  /** Paliers que l'entreprise n'a pas désactivés (tous, par défaut). */
+  paliersActifs: ReadonlySet<PalierClient> = TOUS_LES_PALIERS
 ): PlanJournee {
   const plan: PlanJournee = {
     aPreparer: [],
@@ -106,12 +110,19 @@ export function planifierJournee(
     }
 
     const existantes = parFacture.get(f.id) ?? [];
-    const palier = palierAutomatique(timing);
+    let palier: PalierAutomatique = palierAutomatique(timing);
+
+    // Un palier désactivé par l'entreprise n'est ni préparé, ni remplacé par un autre.
+    // (L'arrêt à 45 jours n'est pas un email client : il reste toujours actif.)
+    if (palier !== null && palier !== "arret" && !paliersActifs.has(palier)) {
+      palier = null;
+    }
+
     const palierActuel: PalierPlan | null =
       palier === "arret" ? "j_plus_45" : palier;
 
     // Une relance en attente n'est valable que pour la situation actuelle.
-    // (Facture payée : palierActuel est null, donc tout ce qui attend est annulé.)
+    // (Facture payée ou palier désactivé : palierActuel est null, tout ce qui attend est annulé.)
     for (const r of existantes) {
       if (r.status === "a_valider" && r.step !== palierActuel) {
         plan.aAnnuler.push({ invoiceId: f.id, step: r.step });
