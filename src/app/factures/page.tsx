@@ -192,6 +192,12 @@ async function Contenu() {
         >
           Ajouter ma première facture
         </Link>
+        <Link
+          href="/factures/payees"
+          className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        >
+          Voir les factures payées
+        </Link>
       </div>
     );
   }
@@ -221,6 +227,12 @@ async function Contenu() {
         factures={aPayer}
       />
 
+      <Link
+        href="/factures/payees"
+        className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+      >
+        Voir les factures payées
+      </Link>
       <p className="text-center text-base">
         <Link href="/" className="font-semibold text-emerald-700 underline">
           Retour à l’accueil
