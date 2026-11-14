@@ -233,6 +233,12 @@ async function Contenu() {
       >
         Voir les factures payées
       </Link>
+      <Link
+        href="/factures/import"
+        className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+      >
+        Importer des factures (fichier CSV)
+      </Link>
       <p className="text-center text-base">
         <Link href="/" className="font-semibold text-emerald-700 underline">
           Retour à l’accueil

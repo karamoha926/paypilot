@@ -1,0 +1,6 @@
+﻿Type;Nom;Numéro;Montant TTC;Échéance;Email
+à encaisser;Import Dupont SARL;IMP-001;1 250,50;20/10/2026;compta@exemple.fr
+à encaisser;Import Martin;IMP-002;320;25/10/2026;
+à payer;Import Fournisseur;IMP-F1;180,00;30/11/2026;
+à encaisser;Import Erreur;IMP-003;0;20/10/2026;
+à encaisser;IMPORT DUPONT SARL;imp-001;99;21/10/2026;

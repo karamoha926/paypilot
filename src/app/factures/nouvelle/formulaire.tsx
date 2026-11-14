@@ -194,6 +194,12 @@ export default function FormulaireFacture() {
         </button>
       </form>
 
+      <Link
+        href="/factures/import"
+        className="mt-4 flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+      >
+        Importer plusieurs factures (fichier CSV)
+      </Link>
       <p className="mt-6 text-center text-base">
         <Link href="/" className="font-semibold text-emerald-700 underline">
           Retour à l’accueil
