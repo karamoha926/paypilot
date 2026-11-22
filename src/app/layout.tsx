@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ServiceWorker from "./service-worker";
+import BarreNavigation from "./barre-navigation";
 
 // Nom provisoire : à remplacer quand le produit aura son vrai nom.
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export const viewport: Viewport = {
   themeColor: "#0f1f3d",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -32,6 +34,7 @@ export default function RootLayout({
     <html lang="fr">
       <body>
         {children}
+        <BarreNavigation />
         <ServiceWorker />
       </body>
     </html>
