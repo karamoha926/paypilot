@@ -17,6 +17,8 @@ import {
 } from "@/lib/dashboard/calcul";
 import { libelleFacturesImpayees } from "@/lib/dashboard/libelles";
 import ARelancer from "./a-relancer";
+import MontantAnime from "./montant-anime";
+import { CocheAnimee, IllustrationFacture } from "./illustrations";
 
 type Ligne = {
   id: string;
@@ -192,6 +194,7 @@ async function Contenu() {
       <>
         {entete}
         <div className={`${CARTE} text-center`}>
+          <IllustrationFacture />
           <p className="text-xl font-bold text-[#0f1f3d]">
             Bienvenue ! Commençons.
           </p>
@@ -226,7 +229,7 @@ async function Contenu() {
             {libelleFacturesImpayees(ae.retardCount)} en retard
           </p>
           <p className="mt-1 text-3xl font-bold text-red-700">
-            {formatCents(ae.retardTotalCents)}
+            <MontantAnime cents={ae.retardTotalCents} />
           </p>
           <p className="text-base text-red-700">à encaisser en retard</p>
           {ae.avenirCount > 0 && (
@@ -288,12 +291,15 @@ async function Contenu() {
     <>
       {entete}
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-        <p className="text-2xl font-bold text-emerald-800">✓ Tout est à jour</p>
+        <div className="flex items-center gap-3">
+          <CocheAnimee />
+          <p className="text-2xl font-bold text-emerald-800">Tout est à jour</p>
+        </div>
         {ae.avenirCount > 0 ? (
           <>
             <p className="mt-2 text-base text-[#0f1f3d]">
               À encaisser prochainement :{" "}
-              <strong>{formatCents(ae.avenirTotalCents)}</strong> (
+              <strong><MontantAnime cents={ae.avenirTotalCents} /></strong> (
               {nbFactures(ae.avenirCount)})
             </p>
             <ProchaineEcheance bilan={ae} libelle="Prochaine échéance" />
