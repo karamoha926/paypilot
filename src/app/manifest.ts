@@ -1,13 +1,12 @@
 import type { MetadataRoute } from "next";
+import { DESCRIPTION, NOM_PRODUIT } from "@/lib/marque";
 
-// Nom provisoire : à remplacer quand le produit aura son vrai nom.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Relances de factures",
-    short_name: "Relances",
-    description:
-      "Suivez vos factures et récupérez vos impayés sans relancer vous-même.",
+    name: `${NOM_PRODUIT} : relances de factures`,
+    short_name: NOM_PRODUIT,
+    description: DESCRIPTION,
     lang: "fr",
     start_url: "/",
     scope: "/",

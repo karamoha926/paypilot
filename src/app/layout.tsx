@@ -2,19 +2,18 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ServiceWorker from "./service-worker";
 import BarreNavigation from "./barre-navigation";
+import { DESCRIPTION, NOM_PRODUIT } from "@/lib/marque";
 
-// Nom provisoire : à remplacer quand le produit aura son vrai nom.
 export const metadata: Metadata = {
   title: {
-    default: "Relances de factures",
-    template: "%s · Relances de factures",
+    default: NOM_PRODUIT,
+    template: `%s · ${NOM_PRODUIT}`,
   },
-  description:
-    "Suivez vos factures et récupérez vos impayés sans relancer vous-même.",
-  applicationName: "Relances de factures",
+  description: DESCRIPTION,
+  applicationName: NOM_PRODUIT,
   appleWebApp: {
     capable: true,
-    title: "Relances",
+    title: NOM_PRODUIT,
     statusBarStyle: "default",
   },
   formatDetection: { telephone: false },

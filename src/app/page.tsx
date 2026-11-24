@@ -17,6 +17,7 @@ import {
 } from "@/lib/dashboard/calcul";
 import { libelleFacturesImpayees } from "@/lib/dashboard/libelles";
 import ARelancer from "./a-relancer";
+import Logo from "./logo";
 import MontantAnime from "./montant-anime";
 import { CocheAnimee, IllustrationFacture } from "./illustrations";
 
@@ -46,6 +47,7 @@ const nbFactures = (n: number) => `${n} facture${n > 1 ? "s" : ""}`;
 function Visiteur() {
   return (
     <div className={CARTE}>
+      <Logo className="mb-5" />
       <h1 className="text-2xl font-bold text-[#0f1f3d]">
         Récupérez vos impayés sans relancer vous-même
       </h1>

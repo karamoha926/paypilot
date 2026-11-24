@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import Logo from "../logo";
 
 function traduireErreur(message: string): string {
   const m = message.toLowerCase();
@@ -53,6 +54,7 @@ export default function ConnexionPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8">
       <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-sm">
+        <Logo className="mb-5" />
         <h1 className="text-2xl font-bold text-[#0f1f3d]">Me connecter</h1>
         <p className="mt-2 text-base text-slate-600">
           Retrouvez vos factures et vos relances.
