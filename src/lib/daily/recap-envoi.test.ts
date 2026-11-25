@@ -34,13 +34,15 @@ function relance(
   id: string,
   invoiceId: string,
   step: string,
-  scheduledFor: string = AUJOURDHUI
+  scheduledFor: string = AUJOURDHUI,
+  status = "a_valider"
 ) {
   return {
     id,
     invoice_id: invoiceId,
     step,
     scheduled_for: scheduledFor,
+    status,
   };
 }
 
@@ -212,6 +214,34 @@ describe("envoyerRecapsDuJour", () => {
     expect(email.text).toContain("N-f2");
     expect(email.text).not.toContain("N-f3");
     expect(email.text).toContain("1 autre relance attend déjà votre validation.");
+  });
+
+  it("une relance a_verifier remonte dans le récap même sans nouvelle relance", async () => {
+    envoyerEmail.mockResolvedValue({
+      ok: true,
+      id: "re_verif",
+      destinataire: "proprietaire@exemple.fr",
+      sujet: "sujet",
+    });
+    const { admin } = fauxAdmin(
+      reglePour({
+        runs: [{ id: "run-1", company_id: "s1" }],
+        entreprises: { s1: { name: "Plomberie Martin", owner_id: "o1" } },
+        factures: { s1: [facture("f1", 20)] },
+        relances: {
+          s1: [relance("r1", "f1", "j_plus_15", AUJOURDHUI, "a_verifier")],
+        },
+      })
+    );
+
+    const resume = await envoyerRecapsDuJour(admin, AUJOURDHUI);
+
+    expect(resume).toMatchObject({ envoyes: 1, sansObjet: 0 });
+    expect(envoyerEmail).toHaveBeenCalledTimes(1);
+    const email = envoyerEmail.mock.calls[0][0];
+    expect(email.subject).toContain("1 action à faire");
+    expect(email.text).toContain("À VÉRIFIER MANUELLEMENT (1)");
+    expect(email.text).not.toContain("À RELANCER");
   });
 
   it("échec d'envoi : le run passe echec et les envois suivants continuent", async () => {

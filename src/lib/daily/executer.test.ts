@@ -3,8 +3,13 @@ import { executerTacheQuotidienne } from "./executer";
 import { fauxAdmin, type Appel, type Regle, type Resultat } from "./faux-supabase";
 
 const AUJOURDHUI = "2026-11-12";
+const MAINTENANT = "2026-11-12T12:00:00.000Z";
 const SOCIETE = "11111111-1111-4111-8111-111111111111";
 const AUTRE = "22222222-2222-4222-8222-222222222222";
+
+function ilYA(minutes: number): string {
+  return new Date(Date.parse(MAINTENANT) - minutes * 60_000).toISOString();
+}
 
 function echeance(joursDeRetard: number): string {
   return new Date(Date.UTC(2026, 10, 12 - joursDeRetard))
@@ -29,6 +34,8 @@ type Monde = {
   erreurPaliers?: Record<string, { code?: string }>;
   insertionRun?: () => Resultat;
   repriseRun?: Resultat;
+  repriseBloquee?: Resultat;
+  relancesBloquees?: Record<string, unknown[]>;
 };
 
 function reglePour(monde: Monde): Regle {
@@ -42,6 +49,9 @@ function reglePour(monde: Monde): Regle {
     }
 
     if (appel.table === "daily_runs" && appel.methode === "update") {
+      if (appel.filtres["started_at"]) {
+        return monde.repriseBloquee ?? { data: [], error: null };
+      }
       if (appel.filtres["status"]?.includes("echec")) {
         return monde.repriseRun ?? { data: [], error: null };
       }
@@ -55,6 +65,9 @@ function reglePour(monde: Monde): Regle {
     }
 
     if (appel.table === "reminders" && appel.methode === "select") {
+      if (appel.selection?.includes("provider_message_id")) {
+        return { data: monde.relancesBloquees?.[societe ?? ""] ?? [], error: null };
+      }
       return { data: monde.relances?.[societe ?? ""] ?? [], error: null };
     }
 
@@ -108,7 +121,7 @@ describe("executerTacheQuotidienne", () => {
       })
     );
 
-    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI);
+    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI, MAINTENANT);
 
     expect(resume).toEqual({
       date: AUJOURDHUI,
@@ -152,12 +165,45 @@ describe("executerTacheQuotidienne", () => {
     ).toBe(false);
   });
 
+  it("une relance bloquée à vérifier force le récap même sans nouvelle préparation", async () => {
+    const { admin, appels } = fauxAdmin(
+      reglePour({
+        entreprises: [{ id: SOCIETE }],
+        relancesBloquees: {
+          [SOCIETE]: [
+            {
+              id: "r-bloquee",
+              provider_message_id: null,
+              envoi_started_at: null,
+            },
+          ],
+        },
+      })
+    );
+
+    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI, MAINTENANT);
+
+    expect(resume.relancesPreparees).toBe(0);
+    expect(upserts(appels)).toHaveLength(0);
+    expect(
+      appels.some(
+        (a) =>
+          a.table === "reminders" &&
+          a.methode === "update" &&
+          statut(a) === "a_verifier"
+      )
+    ).toBe(true);
+    expect(
+      misesAJourRun(appels).find((a) => statut(a) === "termine")?.valeurs
+    ).toMatchObject({ recap_status: "a_envoyer" });
+  });
+
   it("aucune facture à relancer : rien n'est préparé et le run passe termine en non_necessaire", async () => {
     const { admin, appels } = fauxAdmin(
       reglePour({ entreprises: [{ id: SOCIETE }] })
     );
 
-    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI);
+    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI, MAINTENANT);
 
     expect(resume).toMatchObject({
       traitees: 1,
@@ -185,7 +231,7 @@ describe("executerTacheQuotidienne", () => {
       })
     );
 
-    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI);
+    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI, MAINTENANT);
 
     expect(resume).toMatchObject({
       entreprises: 2,
@@ -212,17 +258,18 @@ describe("executerTacheQuotidienne", () => {
     journal.mockRestore();
   });
 
-  it("COMPORTEMENT ACTUEL : un run deja en_cours n'est pas repris (seul echec l'est) et est compté dejaTraitees", async () => {
+  it("run bloqué sous le TTL : une reservation en_cours recente n'est pas reprise", async () => {
     const { admin, appels } = fauxAdmin(
       reglePour({
         entreprises: [{ id: SOCIETE }],
         factures: { [SOCIETE]: [facture("f1", 20)] },
         insertionRun: () => ({ data: null, error: { code: "23505" } }),
         repriseRun: { data: [], error: null },
+        repriseBloquee: { data: [], error: null },
       })
     );
 
-    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI);
+    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI, MAINTENANT);
 
     expect(resume).toMatchObject({
       traitees: 0,
@@ -230,13 +277,49 @@ describe("executerTacheQuotidienne", () => {
       echecs: 0,
       relancesPreparees: 0,
     });
-    expect(
-      appels.find(
-        (a) => a.table === "daily_runs" && a.methode === "update"
-      )?.filtres["status"]
-    ).toEqual(["echec"]);
+    const reprise = appels.find(
+      (a) =>
+        a.table === "daily_runs" &&
+        a.methode === "update" &&
+        a.filtres["started_at"]
+    );
+    expect(reprise?.filtres["started_at"]).toEqual([{ lte: ilYA(30) }]);
+    expect(reprise?.filtres["status"]).toEqual(["en_cours"]);
     expect(appels.some((a) => a.table === "invoices")).toBe(false);
     expect(upserts(appels)).toHaveLength(0);
+  });
+
+  it("run bloqué au-delà du TTL : la reservation en_cours est reprise et traitée", async () => {
+    const { admin, appels } = fauxAdmin(
+      reglePour({
+        entreprises: [{ id: SOCIETE }],
+        factures: { [SOCIETE]: [facture("f1", 20)] },
+        insertionRun: () => ({ data: null, error: { code: "23505" } }),
+        repriseRun: { data: [], error: null },
+        repriseBloquee: { data: [{ id: "run-bloque" }], error: null },
+      })
+    );
+
+    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI, MAINTENANT);
+
+    expect(resume).toMatchObject({
+      traitees: 1,
+      dejaTraitees: 0,
+      echecs: 0,
+      relancesPreparees: 1,
+    });
+    const reprise = appels.find(
+      (a) =>
+        a.table === "daily_runs" &&
+        a.methode === "update" &&
+        a.filtres["started_at"]
+    );
+    expect(
+      (reprise?.valeurs as { started_at?: string } | undefined)?.started_at
+    ).toBe(MAINTENANT);
+    expect(
+      misesAJourRun(appels).find((a) => statut(a) === "termine")?.valeurs
+    ).toMatchObject({ status: "termine" });
   });
 
   it("un run en echec est repris et traite normalement", async () => {
@@ -249,7 +332,7 @@ describe("executerTacheQuotidienne", () => {
       })
     );
 
-    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI);
+    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI, MAINTENANT);
 
     expect(resume).toMatchObject({
       traitees: 1,
@@ -275,7 +358,7 @@ describe("executerTacheQuotidienne", () => {
       })
     );
 
-    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI);
+    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI, MAINTENANT);
 
     expect(resume.relancesPreparees).toBe(0);
     expect(upserts(appels)).toHaveLength(0);
@@ -294,7 +377,7 @@ describe("executerTacheQuotidienne", () => {
       })
     );
 
-    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI);
+    const resume = await executerTacheQuotidienne(admin, AUJOURDHUI, MAINTENANT);
 
     expect(resume.relancesPreparees).toBe(2);
     expect(upserts(appels)).toHaveLength(1);

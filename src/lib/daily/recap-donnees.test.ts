@@ -35,9 +35,10 @@ function attente(
   id: string,
   invoiceId: string,
   step: string,
-  scheduledFor: string = AUJOURDHUI
+  scheduledFor: string = AUJOURDHUI,
+  status = "a_valider"
 ): RelanceEnAttente {
-  return { id, invoiceId, step, scheduledFor };
+  return { id, invoiceId, step, scheduledFor, status };
 }
 
 function assembler(factures: FactureRecap[], relances: RelanceEnAttente[]) {
@@ -104,6 +105,22 @@ describe("assemblerDonneesRecap", () => {
     ]);
     expect(donnees.fournisseurs[0].nom).toBe("Fournisseur A");
     expect(donnees.retardCount).toBe(0);
+  });
+
+  it("remonte les relances a_verifier sans les compter comme nouvelles", () => {
+    const donnees = assembler(
+      [facture("a", 20), facture("b", 25)],
+      [
+        attente("r1", "a", "j_plus_15", AUJOURDHUI, "a_verifier"),
+        attente("r2", "b", "j_plus_15"),
+      ]
+    );
+
+    expect(donnees.aVerifier.map((r) => r.reminderId)).toEqual(["r1"]);
+    expect(donnees.aVerifier[0].numero).toBe("N-a");
+    expect(donnees.nouvellesRelances.map((r) => r.reminderId)).toEqual(["r2"]);
+    expect(donnees.autresEnAttente).toBe(0);
+    expect(construireRecap(donnees)?.text).toContain("À VÉRIFIER MANUELLEMENT (1)");
   });
 
   it("ignore les relances sans objet (facture payée, fournisseur, inconnue)", () => {

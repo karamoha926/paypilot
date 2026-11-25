@@ -32,6 +32,7 @@ export type RelanceEnAttente = {
   invoiceId: string;
   step: string;
   scheduledFor: string; // AAAA-MM-JJ
+  status?: string;
 };
 
 export function assemblerDonneesRecap(entree: {
@@ -53,7 +54,7 @@ export function assemblerDonneesRecap(entree: {
   }));
   const aEncaisser = calculerTableauDeBord(facturesTableau, today).aEncaisser;
 
-  const lignes: LigneRelanceBrute[] = relancesEnAttente.map((r) => {
+  const enLigneBrute = (r: RelanceEnAttente): LigneRelanceBrute => {
     const f = parId.get(r.invoiceId);
     return {
       id: r.id,
@@ -70,11 +71,31 @@ export function assemblerDonneesRecap(entree: {
           }
         : null,
     };
-  });
-  const { aRelancer, reprises } = construireListes(lignes, today);
+  };
+
+  const aVerifierBrutes = relancesEnAttente.filter(
+    (r) => r.status === "a_verifier"
+  );
+  const enAttente = relancesEnAttente.filter((r) => r.status !== "a_verifier");
+
+  const { aRelancer, reprises } = construireListes(
+    enAttente.map(enLigneBrute),
+    today
+  );
+  const { aRelancer: relancesAVerifier } = construireListes(
+    aVerifierBrutes.map(enLigneBrute),
+    today
+  );
+  const aVerifier = relancesAVerifier.map((r) => ({
+    reminderId: r.reminderId,
+    nom: r.nom,
+    numero: r.numero,
+    montantCents: r.montantCents,
+    libelle: r.libelle,
+  }));
 
   const preparees = new Set(
-    relancesEnAttente.filter((r) => r.scheduledFor === today).map((r) => r.id)
+    enAttente.filter((r) => r.scheduledFor === today).map((r) => r.id)
   );
   const nouvellesRelances = aRelancer.filter((r) => preparees.has(r.reminderId));
   const nouvellesReprises = reprises.filter((r) => preparees.has(r.reminderId));
@@ -110,5 +131,6 @@ export function assemblerDonneesRecap(entree: {
     autresEnAttente: aRelancer.length - nouvellesRelances.length,
     reprises: nouvellesReprises,
     fournisseurs,
+    aVerifier,
   };
 }

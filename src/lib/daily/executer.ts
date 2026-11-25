@@ -8,6 +8,7 @@ import {
 import type { InvoiceStatus } from "@/lib/invoices/dates";
 import type { Direction } from "@/lib/invoices/validation";
 import { paliersActifsDepuis } from "@/lib/reminders/personnalisation";
+import { reconcilerRelancesBloquees } from "@/lib/reminders/reconciliation";
 
 /**
  * Exécution de la tâche du matin, entreprise par entreprise.
@@ -16,6 +17,12 @@ import { paliersActifsDepuis } from "@/lib/reminders/personnalisation";
  */
 
 const TAILLE_PAGE = 1000;
+
+/**
+ * Durée au-delà de laquelle un run resté "en_cours" est considéré comme
+ * bloqué (crash ou timeout du processus) et peut être repris.
+ */
+const RUN_BLOQUE_APRES_MS = 30 * 60 * 1000;
 const PALIERS_CONNUS = new Set([
   "j_moins_3",
   "j_plus_3",
@@ -77,33 +84,61 @@ async function lireTout(
 async function reserverExecution(
   admin: SupabaseClient,
   companyId: string,
-  today: string
+  today: string,
+  maintenant: string
 ): Promise<boolean> {
+  const valeursReprise = {
+    status: "en_cours",
+    error_message: null,
+    started_at: maintenant,
+    finished_at: null,
+  };
+
   const { error } = await admin
     .from("daily_runs")
-    .insert({ company_id: companyId, run_date: today, status: "en_cours" });
+    .insert({
+      company_id: companyId,
+      run_date: today,
+      status: "en_cours",
+      started_at: maintenant,
+    });
   if (!error) return true;
 
   if (error.code !== "23505") {
     throw new Error(`Réservation impossible (${error.code ?? "inconnu"})`);
   }
 
-  const reprise = await admin
+  const repriseEchec = await admin
     .from("daily_runs")
-    .update({
-      status: "en_cours",
-      error_message: null,
-      started_at: new Date().toISOString(),
-      finished_at: null,
-    })
+    .update(valeursReprise)
     .eq("company_id", companyId)
     .eq("run_date", today)
     .eq("status", "echec")
     .select("id");
-  if (reprise.error) {
-    throw new Error(`Reprise impossible (${reprise.error.code ?? "inconnu"})`);
+  if (repriseEchec.error) {
+    throw new Error(
+      `Reprise impossible (${repriseEchec.error.code ?? "inconnu"})`
+    );
   }
-  return (reprise.data?.length ?? 0) > 0;
+  if ((repriseEchec.data?.length ?? 0) > 0) return true;
+
+  const seuil = new Date(
+    Date.parse(maintenant) - RUN_BLOQUE_APRES_MS
+  ).toISOString();
+  const repriseBloquee = await admin
+    .from("daily_runs")
+    .update(valeursReprise)
+    .eq("company_id", companyId)
+    .eq("run_date", today)
+    .eq("status", "en_cours")
+    .lte("started_at", seuil)
+    .select("id");
+  if (repriseBloquee.error) {
+    throw new Error(
+      `Reprise du run bloqué impossible (${repriseBloquee.error.code ?? "inconnu"})`
+    );
+  }
+  return (repriseBloquee.data?.length ?? 0) > 0;
 }
 
 async function calculerPlan(
@@ -258,7 +293,8 @@ async function appliquerPlan(
 
 export async function executerTacheQuotidienne(
   admin: SupabaseClient,
-  today: string
+  today: string,
+  maintenant: string = new Date().toISOString()
 ): Promise<ResumeTache> {
   const entreprises = (await lireTout((debut, fin) =>
     admin.from("companies").select("id").order("id").range(debut, fin)
@@ -278,12 +314,17 @@ export async function executerTacheQuotidienne(
 
   for (const { id } of entreprises) {
     try {
-      const reservee = await reserverExecution(admin, id, today);
+      const reservee = await reserverExecution(admin, id, today, maintenant);
       if (!reservee) {
         resume.dejaTraitees += 1;
         continue;
       }
 
+      const reconciliation = await reconcilerRelancesBloquees(
+        admin,
+        id,
+        maintenant
+      );
       const plan = await calculerPlan(admin, id, today);
       const c = await appliquerPlan(admin, id, plan, today);
 
@@ -296,10 +337,14 @@ export async function executerTacheQuotidienne(
           manual_count: c.manuelles,
           supplier_count: c.fournisseurs,
           recap_status:
-            c.preparees + c.manuelles + c.fournisseurs > 0
+            c.preparees +
+              c.manuelles +
+              c.fournisseurs +
+              reconciliation.aVerifier.length >
+            0
               ? "a_envoyer"
               : "non_necessaire",
-          finished_at: new Date().toISOString(),
+          finished_at: maintenant,
         })
         .eq("company_id", id)
         .eq("run_date", today);
@@ -323,7 +368,7 @@ export async function executerTacheQuotidienne(
         .update({
           status: "echec",
           error_message: message,
-          finished_at: new Date().toISOString(),
+          finished_at: maintenant,
         })
         .eq("company_id", id)
         .eq("run_date", today);

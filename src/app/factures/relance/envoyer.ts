@@ -8,6 +8,7 @@ import { MODELES_PAR_DEFAUT, rendreEmail } from "@/lib/reminders/modeles";
 import { palierSuggere } from "@/lib/reminders/palier";
 import { chargerModele } from "@/lib/reminders/modele-entreprise";
 import { envoyerEmail, lireConfigEnvoi } from "@/lib/email/envoi";
+import { reconcilerRelancesBloquees } from "@/lib/reminders/reconciliation";
 
 export type ResultatRelance = { ok: boolean; message: string };
 
@@ -28,7 +29,8 @@ const ECHEC_ENREGISTREMENT =
   "L'enregistrement a échoué. Réessayez dans un instant.";
 
 export async function envoyerRelance(
-  invoiceId: string
+  invoiceId: string,
+  maintenant: string = new Date().toISOString()
 ): Promise<ResultatRelance> {
   if (!estUuid(invoiceId)) return refus("Facture introuvable.");
 
@@ -93,6 +95,18 @@ export async function envoyerRelance(
     entreprise: entreprise?.name ?? "Mon entreprise",
   });
 
+  try {
+    await reconcilerRelancesBloquees(supabase, facture.company_id, maintenant);
+  } catch (erreur) {
+    console.error(
+      "Vérification des envois interrompus :",
+      erreur instanceof Error ? erreur.message : "inconnue"
+    );
+    return refus(
+      "La vérification des envois interrompus a échoué. Aucun message n'a été envoyé."
+    );
+  }
+
   const config = lireConfigEnvoi();
   const estTest = config.mode === "test";
 
@@ -108,6 +122,7 @@ export async function envoyerRelance(
       invoice_id: facture.id,
       step: palier,
       status: "envoi_en_cours",
+      envoi_started_at: maintenant,
       scheduled_for: aujourdhui,
       to_email: contact.email,
       subject: email.subject,
@@ -131,6 +146,7 @@ export async function envoyerRelance(
         error_message: null,
         provider_message_id: null,
         sent_at: null,
+        envoi_started_at: maintenant,
         scheduled_for: aujourdhui,
       })
       .eq("invoice_id", facture.id)
@@ -152,6 +168,11 @@ export async function envoyerRelance(
         .maybeSingle();
       const statut = (existante as { status?: string } | null)?.status;
       if (statut === "envoyee") return refus("Cette relance a déjà été envoyée.");
+      if (statut === "a_verifier") {
+        return refus(
+          "Cette relance doit être vérifiée manuellement avant tout renvoi."
+        );
+      }
       if (statut === "envoi_en_cours") {
         return refus(
           "Un envoi est déjà en cours pour cette relance. Ne renvoyez pas sans vérifier l'historique."

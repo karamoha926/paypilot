@@ -70,6 +70,7 @@ describe("construireHistorique", () => {
       relance("attente", { status: "a_valider" }),
       relance("annule", { status: "annulee" }),
       relance("cours", { status: "envoi_en_cours" }),
+      relance("verifier", { status: "a_verifier" }),
       relance("reprise", { step: "j_plus_45", status: "a_valider" }),
     ]);
     const par = (cle: string) => evenements.find((e) => e.cle === `relance-${cle}`)!;
@@ -81,6 +82,10 @@ describe("construireHistorique", () => {
     expect(par("annule").titre).toBe("Message annulé · Relance ferme");
     expect(par("annule").detail).toContain("Annulé");
     expect(par("cours").titre).toBe("Envoi en cours · Relance ferme");
+    expect(par("verifier").titre).toBe(
+      "À vérifier manuellement · Relance ferme"
+    );
+    expect(par("verifier").type).toBe("en_cours");
     expect(par("reprise").type).toBe("reprise");
     expect(par("reprise").titre).toBe("Reprise manuelle signalée");
   });

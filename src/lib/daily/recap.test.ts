@@ -54,6 +54,7 @@ const BASE: DonneesRecap = {
   autresEnAttente: 0,
   reprises: [],
   fournisseurs: [],
+  aVerifier: [],
 };
 
 describe("construireRecap", () => {
@@ -159,6 +160,27 @@ describe("construireRecap", () => {
       nouvellesRelances: [relance("a")],
     })!;
     expect(recap.html).toContain('href="https://exemple.fr/"');
+  });
+
+  it("signale les relances interrompues à vérifier manuellement", () => {
+    const recap = construireRecap({
+      ...BASE,
+      aVerifier: [
+        {
+          reminderId: "r1",
+          nom: "Client interrompu",
+          numero: "N-INT",
+          montantCents: 12345,
+          libelle: "20 jours de retard",
+        },
+      ],
+    })!;
+    const texte = normaliser(recap.text);
+
+    expect(recap.subject).toContain("1 action à faire");
+    expect(texte).toContain("À VÉRIFIER MANUELLEMENT (1)");
+    expect(texte).toContain("Client interrompu · Facture N-INT · 123,45 €");
+    expect(recap.html).toContain("À vérifier manuellement (1)");
   });
 
   it("inclut le lien et la promesse de confirmation", () => {

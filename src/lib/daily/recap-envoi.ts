@@ -34,6 +34,7 @@ type LigneRelance = {
   invoice_id: string;
   step: string;
   scheduled_for: string;
+  status: string;
 };
 
 export type ResumeRecaps = {
@@ -132,9 +133,9 @@ async function chargerDonnees(
   const lignesRelances = (await lireTout((debut, fin) =>
     admin
       .from("reminders")
-      .select("id, invoice_id, step, scheduled_for")
+      .select("id, invoice_id, step, scheduled_for, status")
       .eq("company_id", companyId)
-      .eq("status", "a_valider")
+      .in("status", ["a_valider", "a_verifier"])
       .order("id")
       .range(debut, fin)
   )) as LigneRelance[];
@@ -144,6 +145,7 @@ async function chargerDonnees(
     invoiceId: r.invoice_id,
     step: r.step,
     scheduledFor: r.scheduled_for,
+    status: r.status,
   }));
 
   return {

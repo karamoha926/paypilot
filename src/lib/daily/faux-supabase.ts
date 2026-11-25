@@ -7,6 +7,7 @@ export type Appel = {
   options?: unknown;
   filtres: Record<string, unknown[]>;
   intervalle?: [number, number];
+  selection?: string;
 };
 
 export type Resultat = {
@@ -22,7 +23,8 @@ class Requete implements PromiseLike<Resultat> {
     private readonly appel: Appel
   ) {}
 
-  select(): this {
+  select(champs?: string): this {
+    if (champs !== undefined) this.appel.selection = champs;
     return this;
   }
 
@@ -53,6 +55,11 @@ class Requete implements PromiseLike<Resultat> {
     return this;
   }
 
+  lte(colonne: string, valeur: unknown): this {
+    (this.appel.filtres[colonne] ??= []).push({ lte: valeur });
+    return this;
+  }
+
   then<TResult1 = Resultat, TResult2 = never>(
     onfulfilled?: ((value: Resultat) => TResult1 | PromiseLike<TResult1>) | null,
     onrejected?: ((reason: unknown) => TResult2 | PromiseLike<TResult2>) | null
@@ -63,7 +70,8 @@ class Requete implements PromiseLike<Resultat> {
 
 export function fauxAdmin(
   regle: Regle,
-  proprietaire: { email?: string | null; erreur?: { code?: string } } = {}
+  proprietaire: { email?: string | null; erreur?: { code?: string } } = {},
+  utilisateur: { id: string; email?: string | null } | null = null
 ): { admin: SupabaseClient; appels: Appel[] } {
   const appels: Appel[] = [];
 
@@ -85,7 +93,7 @@ export function fauxAdmin(
   }
 
   const table = (nom: string) => ({
-    select: () => creer(nom, "select"),
+    select: (champs?: string) => creer(nom, "select").select(champs),
     insert: (valeurs: unknown) => creer(nom, "insert", valeurs),
     update: (valeurs: unknown) => creer(nom, "update", valeurs),
     upsert: (valeurs: unknown, options?: unknown) =>
@@ -95,6 +103,7 @@ export function fauxAdmin(
   const admin = {
     from: table,
     auth: {
+      getUser: async () => ({ data: { user: utilisateur }, error: null }),
       admin: {
         getUserById: async () => ({
           data: {

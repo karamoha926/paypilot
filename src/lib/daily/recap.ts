@@ -20,6 +20,14 @@ export type ElementFournisseur = {
   quand: "dans_3_jours" | "aujourd_hui";
 };
 
+export type ElementAVerifier = {
+  reminderId: string;
+  nom: string;
+  numero: string;
+  montantCents: number;
+  libelle: string;
+};
+
 export type DonneesRecap = {
   entreprise: string;
   date: string; // AAAA-MM-JJ
@@ -30,6 +38,7 @@ export type DonneesRecap = {
   autresEnAttente: number; // relances déjà en attente de validation
   reprises: ElementReprise[]; // nouvelles reprises manuelles
   fournisseurs: ElementFournisseur[];
+  aVerifier: ElementAVerifier[]; // envois interrompus, à contrôler manuellement
 };
 
 export type Recap = { subject: string; text: string; html: string };
@@ -41,7 +50,12 @@ const PROMESSE =
 type Bloc = { titre: string; lignes: string[] };
 
 export function nombreActions(d: DonneesRecap): number {
-  return d.nouvellesRelances.length + d.reprises.length + d.fournisseurs.length;
+  return (
+    d.nouvellesRelances.length +
+    d.reprises.length +
+    d.fournisseurs.length +
+    d.aVerifier.length
+  );
 }
 
 export function recapNecessaire(d: DonneesRecap): boolean {
@@ -88,6 +102,16 @@ export function construireRecap(d: DonneesRecap): Recap | null {
           `${propre(f.nom)} · Facture ${propre(f.numero)} · ${formatCents(f.montantCents)} · ${
             f.quand === "aujourd_hui" ? "échéance aujourd’hui" : "échéance dans 3 jours"
           } (${formatDateFr(f.dueDate)})`
+      ),
+    });
+  }
+
+  if (d.aVerifier.length > 0) {
+    blocs.push({
+      titre: `À vérifier manuellement (${d.aVerifier.length})`,
+      lignes: d.aVerifier.map(
+        (r) =>
+          `${propre(r.nom)} · Facture ${propre(r.numero)} · ${formatCents(r.montantCents)} · ${propre(r.libelle)}`
       ),
     });
   }

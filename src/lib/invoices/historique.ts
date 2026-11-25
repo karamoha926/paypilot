@@ -117,6 +117,14 @@ function evenementRelance(r: RelanceHistorique): EvenementHistorique {
         titre: `Envoi en cours · ${libelle}`,
         detail: "Ne renvoyez pas ce message sans vérifier.",
       };
+    case "a_verifier":
+      return {
+        ...base,
+        instant: instantDe(r.createdAt),
+        type: "en_cours",
+        titre: `À vérifier manuellement · ${libelle}`,
+        detail: "Envoi interrompu : vérifiez avant tout renvoi.",
+      };
     default:
       return {
         ...base,
