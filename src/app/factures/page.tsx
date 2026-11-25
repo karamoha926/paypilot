@@ -73,6 +73,12 @@ function CarteFacture({ f }: { f: Facture }) {
       >
         Modifier
       </Link>
+      <Link
+        href={`/factures/historique?facture=${f.id}`}
+        className="mt-1 flex h-12 w-full items-center justify-center text-base font-semibold text-emerald-700 underline"
+      >
+        Voir l’historique
+      </Link>
       <BoutonPayee
         invoiceId={f.id}
         description={`la facture ${f.numero} de ${f.nom}`}

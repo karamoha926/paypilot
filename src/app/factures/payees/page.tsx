@@ -105,6 +105,12 @@ async function Contenu() {
                       Échéance : {formatDateFr(l.due_date)}
                     </span>
                   </div>
+                  <Link
+                    href={`/factures/historique?facture=${l.id}`}
+                    className="mt-3 flex h-12 w-full items-center justify-center text-base font-semibold text-emerald-700 underline"
+                  >
+                    Voir l’historique
+                  </Link>
                   <BoutonRemettre
                     invoiceId={l.id}
                     description={`la facture ${l.number} de ${nom}`}
