@@ -90,7 +90,13 @@ export default async function ARelancer() {
             À relancer aujourd’hui
           </h2>
           <p className="mt-1 text-sm text-slate-600">
-            Aucun message ne part sans votre confirmation.
+            Aucun message ne part sans votre confirmation.{" "}
+            <Link
+              href="/parametres/matin"
+              className="font-semibold text-emerald-700 underline"
+            >
+              Comment ça marche ?
+            </Link>
           </p>
           <ul className="mt-3 space-y-3">
             {aRelancer.slice(0, MAX).map((r) => (
