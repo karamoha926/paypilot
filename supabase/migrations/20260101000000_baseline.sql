@@ -246,3 +246,31 @@ create policy "templates_delete_own" on public.email_templates
   using ((company_id IN ( SELECT companies.id
    FROM companies
   WHERE (companies.owner_id = ( SELECT auth.uid() AS uid)))));
+
+-- Fonction exportée de la prod (schema-export/fonctions.csv).
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  insert into public.companies (owner_id, name)
+  values (
+    new.id,
+    left(
+      coalesce(nullif(btrim(new.raw_user_meta_data ->> 'company_name'), ''), 'Mon entreprise'),
+      200
+    )
+  )
+  on conflict (owner_id) do nothing;
+  return new;
+end;
+$function$
+;
+
+-- Trigger supposé, à vérifier contre la prod : motif standard Supabase.
+-- Sa définition exacte n'était pas présente dans l'export CSV.
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
