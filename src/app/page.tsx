@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Squelette from "@/app/squelette";
 import { connection } from "next/server";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
@@ -327,7 +328,7 @@ export default function Accueil() {
       <div className="mx-auto w-full max-w-xl space-y-5">
         <Suspense
           fallback={
-            <p className="text-center text-base text-slate-600">Chargement...</p>
+            <Squelette />
           }
         >
           <Contenu />

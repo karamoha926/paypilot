@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import {
+  indiceOnglet,
   navigationVisible,
   ongletActif,
   type OngletNavigation,
@@ -91,6 +92,7 @@ export default function BarreNavigation() {
 
   if (!navigationVisible(chemin, connecte)) return null;
   const actif = ongletActif(chemin);
+  const position = indiceOnglet(actif ?? "accueil");
 
   return (
     <>
@@ -100,7 +102,15 @@ export default function BarreNavigation() {
         aria-label="Navigation principale"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
       >
-        <ul className="mx-auto grid max-w-xl grid-cols-4">
+        <ul className="relative mx-auto grid max-w-xl grid-cols-4">
+          {/* Le trait vert glisse jusqu'à l'onglet actif. */}
+          <li
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 top-0 h-[3px] w-1/4 transition-transform duration-300 ease-out motion-reduce:transition-none"
+            style={{ transform: `translateX(${position * 100}%)` }}
+          >
+            <span className="mx-auto block h-full w-10 rounded-full bg-emerald-600" />
+          </li>
           {ONGLETS.map((onglet) => (
             <li key={onglet.id}>
               <Link

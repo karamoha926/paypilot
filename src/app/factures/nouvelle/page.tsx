@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Squelette from "@/app/squelette";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -21,7 +22,7 @@ export default function NouvelleFacturePage() {
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8">
       <Suspense
-        fallback={<p className="text-center text-base text-slate-600">Chargement...</p>}
+        fallback={<Squelette />}
       >
         <Protege />
       </Suspense>

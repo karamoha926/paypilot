@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { annulerSortie, sortieDouce } from "@/app/sortie-douce";
 import { remettreAPayer } from "./actions";
 
 export default function BoutonRemettre({
@@ -12,15 +13,20 @@ export default function BoutonRemettre({
   description: string;
 }) {
   const router = useRouter();
+  const racine = useRef<HTMLDivElement>(null);
   const [confirmation, setConfirmation] = useState(false);
   const [erreur, setErreur] = useState("");
   const [enCours, demarrer] = useTransition();
 
   function confirmer() {
     setErreur("");
+    // La carte se replie tout de suite ; elle revient si l'enregistrement échoue.
+    const carte = racine.current?.closest("li") ?? null;
+    sortieDouce(carte);
     demarrer(async () => {
       const resultat = await remettreAPayer(invoiceId);
       if (!resultat.ok) {
+        annulerSortie(carte);
         setErreur(resultat.message);
         setConfirmation(false);
       }
@@ -30,7 +36,7 @@ export default function BoutonRemettre({
 
   if (!confirmation) {
     return (
-      <div className="mt-3">
+      <div ref={racine} className="mt-3">
         <button
           type="button"
           onClick={() => {
@@ -51,7 +57,7 @@ export default function BoutonRemettre({
   }
 
   return (
-    <div className="mt-3 rounded-xl bg-emerald-50 p-3">
+    <div ref={racine} className="mt-3 rounded-xl bg-emerald-50 p-3">
       <p className="text-base text-[#0f1f3d]">
         Remettre {description} à payer ? Elle réapparaîtra dans vos factures à
         suivre.

@@ -84,3 +84,34 @@ body {
   .coche-cercle { animation: tracer-cercle 0.6s ease-out 0.2s both; }
   .coche-trait { animation: tracer-trait 0.35s ease-out 0.7s both; }
 }
+/* Formes grises de chargement : fixes, puis qui brillent doucement si le mouvement est permis. */
+.squelette { background: #e2e8f0; }
+@keyframes briller {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Petits details de confort */
+input, textarea, select {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .squelette.squelette {
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation:
+      apparition 0.4s cubic-bezier(0.22, 1, 0.36, 1) both,
+      briller 1.4s ease-in-out infinite;
+  }
+}
+
+/* Sur ordinateur : une legere ombre au survol des cartes d'une liste. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  main li[class*="rounded-xl"] {
+    transition: box-shadow 0.2s ease;
+  }
+  main li[class*="rounded-xl"]:hover {
+    box-shadow: 0 2px 10px rgb(15 31 61 / 0.08);
+  }
+}

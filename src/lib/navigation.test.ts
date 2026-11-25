@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { navigationVisible, ongletActif } from "./navigation";
+import { indiceOnglet, navigationVisible, ongletActif } from "./navigation";
 
 describe("ongletActif", () => {
   it("associe chaque page de l'application à son onglet", () => {
@@ -10,17 +10,28 @@ describe("ongletActif", () => {
       "/factures/modifier",
       "/factures/relance",
       "/factures/import",
+      "/factures/historique",
     ]) {
       expect(ongletActif(chemin)).toBe("factures");
     }
     expect(ongletActif("/factures/nouvelle")).toBe("ajouter");
     expect(ongletActif("/parametres/relances")).toBe("reglages");
+    expect(ongletActif("/parametres/matin")).toBe("reglages");
   });
 
   it("ne connaît pas les autres pages", () => {
     expect(ongletActif("/connexion")).toBeNull();
     expect(ongletActif("/autre")).toBeNull();
     expect(ongletActif("/facturesx")).toBeNull();
+  });
+});
+
+describe("indiceOnglet", () => {
+  it("donne la position de chaque onglet, de gauche à droite", () => {
+    expect(indiceOnglet("accueil")).toBe(0);
+    expect(indiceOnglet("factures")).toBe(1);
+    expect(indiceOnglet("ajouter")).toBe(2);
+    expect(indiceOnglet("reglages")).toBe(3);
   });
 });
 

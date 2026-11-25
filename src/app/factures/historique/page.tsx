@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Squelette from "@/app/squelette";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -239,7 +240,7 @@ export default function PageHistorique({ searchParams }: { searchParams: Params 
       <div className="mx-auto w-full max-w-xl">
         <Suspense
           fallback={
-            <p className="text-center text-base text-slate-600">Chargement...</p>
+            <Squelette />
           }
         >
           <Contenu searchParams={searchParams} />

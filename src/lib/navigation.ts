@@ -1,10 +1,23 @@
 /**
- * Règles de la barre de navigation du bas : quel onglet est actif, et quand elle s'affiche.
+ * Règles de la barre de navigation du bas : quel onglet est actif, où se place
+ * l'indicateur, et quand elle s'affiche.
  * Fonctions pures, testées. L'affichage de la barre est une aide : la sécurité des pages
  * reste assurée côté serveur.
  */
 
 export type OngletNavigation = "accueil" | "factures" | "ajouter" | "reglages";
+
+/** L'ordre des onglets, de gauche à droite. */
+export const ORDRE_ONGLETS: readonly OngletNavigation[] = [
+  "accueil",
+  "factures",
+  "ajouter",
+  "reglages",
+];
+
+export function indiceOnglet(onglet: OngletNavigation): number {
+  return ORDRE_ONGLETS.indexOf(onglet);
+}
 
 export function ongletActif(chemin: string): OngletNavigation | null {
   if (chemin === "/") return "accueil";

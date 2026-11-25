@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
+import { annulerSortie, sortieDouce } from "@/app/sortie-douce";
 import { marquerPayee } from "./actions";
 
 export default function BoutonPayee({
@@ -10,15 +11,20 @@ export default function BoutonPayee({
   invoiceId: string;
   description: string;
 }) {
+  const racine = useRef<HTMLDivElement>(null);
   const [confirmation, setConfirmation] = useState(false);
   const [erreur, setErreur] = useState("");
   const [enCours, demarrer] = useTransition();
 
   function confirmer() {
     setErreur("");
+    // La carte se replie tout de suite ; elle revient si l'enregistrement échoue.
+    const carte = racine.current?.closest("li") ?? null;
+    sortieDouce(carte);
     demarrer(async () => {
       const resultat = await marquerPayee(invoiceId);
       if (!resultat.ok) {
+        annulerSortie(carte);
         setErreur(resultat.message);
         setConfirmation(false);
       }
@@ -27,7 +33,7 @@ export default function BoutonPayee({
 
   if (!confirmation) {
     return (
-      <div className="mt-3">
+      <div ref={racine} className="mt-3">
         <button
           type="button"
           onClick={() => {
@@ -48,7 +54,7 @@ export default function BoutonPayee({
   }
 
   return (
-    <div className="mt-3 rounded-xl bg-emerald-50 p-3">
+    <div ref={racine} className="mt-3 rounded-xl bg-emerald-50 p-3">
       <p className="text-base text-[#0f1f3d]">
         Confirmer que {description} est payée ? Elle disparaîtra de la liste et
         plus aucun rappel ne sera envoyé pour elle.
