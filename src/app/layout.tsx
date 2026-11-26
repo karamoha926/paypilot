@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ServiceWorker from "./service-worker";
 import BarreNavigation from "./barre-navigation";
+import PiedDePage from "./pied-de-page";
 import { DESCRIPTION, NOM_PRODUIT } from "@/lib/marque";
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ export default function RootLayout({
     <html lang="fr">
       <body>
         {children}
+        <PiedDePage />
         <BarreNavigation />
         <ServiceWorker />
       </body>
