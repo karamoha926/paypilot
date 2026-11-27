@@ -112,6 +112,12 @@ async function Contenu() {
         Que fait Paypilot chaque matin ?
       </Link>
       <Link
+        href="/parametres/compte"
+        className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+      >
+        Mon compte et mes données
+      </Link>
+      <Link
         href="/factures"
         className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
       >

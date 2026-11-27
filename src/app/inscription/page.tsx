@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { VERSION_CONDITIONS } from "@/lib/conditions";
 import Logo from "../logo";
 
 function traduireErreur(message: string): string {
@@ -30,6 +31,7 @@ export default function InscriptionPage() {
   const [motDePasse, setMotDePasse] = useState("");
   const [erreur, setErreur] = useState("");
   const [chargement, setChargement] = useState(false);
+  const [accepte, setAccepte] = useState(false);
   const [emailEnvoye, setEmailEnvoye] = useState(false);
 
   async function envoyer(e: React.FormEvent<HTMLFormElement>) {
@@ -45,13 +47,22 @@ export default function InscriptionPage() {
       return;
     }
 
+    if (!accepte) {
+      setErreur("Vous devez accepter les conditions d’utilisation pour créer un compte.");
+      return;
+    }
+
     setChargement(true);
     const supabase = createClient();
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password: motDePasse,
       options: {
-        data: { company_name: entreprise.trim() },
+        data: {
+          company_name: entreprise.trim(),
+          accepted_terms: true,
+          terms_version: VERSION_CONDITIONS,
+        },
         emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
     });
@@ -164,6 +175,34 @@ export default function InscriptionPage() {
               className={champ}
             />
           </div>
+
+          <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border border-slate-300 px-4 py-3 text-base text-[#0f1f3d] has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50">
+            <input
+              type="checkbox"
+              checked={accepte}
+              onChange={(e) => setAccepte(e.target.checked)}
+              className="mt-1 h-5 w-5 shrink-0 accent-emerald-600"
+            />
+            <span>
+              J’ai lu et j’accepte les{" "}
+              <Link
+                href="/conditions"
+                target="_blank"
+                className="font-semibold text-emerald-700 underline"
+              >
+                conditions d’utilisation
+              </Link>{" "}
+              et la{" "}
+              <Link
+                href="/confidentialite"
+                target="_blank"
+                className="font-semibold text-emerald-700 underline"
+              >
+                politique de confidentialité
+              </Link>
+              .
+            </span>
+          </label>
 
           {erreur && (
             <p
