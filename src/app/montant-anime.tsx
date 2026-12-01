@@ -18,19 +18,20 @@ export default function MontantAnime({ cents }: { cents: number }) {
   useEffect(() => {
     const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduit) {
-      setAffiche(cents);
-      setPret(true);
-      return;
+      const image = requestAnimationFrame(() => {
+        setAffiche(cents);
+        setPret(true);
+      });
+      return () => cancelAnimationFrame(image);
     }
 
     let image = 0;
     const debut = performance.now();
-    setAffiche(0);
-    setPret(true);
 
     const avancer = (maintenant: number) => {
       const progression = (maintenant - debut) / DUREE_MS;
       setAffiche(montantAnime(cents, progression));
+      setPret(true);
       if (progression < 1) image = requestAnimationFrame(avancer);
     };
     image = requestAnimationFrame(avancer);

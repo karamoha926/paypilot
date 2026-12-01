@@ -116,7 +116,7 @@ export default function InscriptionPage() {
         <Logo className="mb-5" />
         <h1 className="text-2xl font-bold text-[#0f1f3d]">Créer mon compte</h1>
         <p className="mt-2 text-base text-slate-600">
-          Gratuit pendant la phase de test. Moins d'une minute.
+          Gratuit pendant la phase de test. Moins d&apos;une minute.
         </p>
 
         <form onSubmit={envoyer} className="mt-6 space-y-4">
