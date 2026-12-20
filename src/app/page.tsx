@@ -18,6 +18,8 @@ import {
 } from "@/lib/dashboard/calcul";
 import { libelleFacturesImpayees } from "@/lib/dashboard/libelles";
 import ARelancer from "./a-relancer";
+import { cookies } from "next/headers";
+import PageAccueil from "./accueil/page-accueil";
 import Logo from "./logo";
 import MontantAnime from "./montant-anime";
 import { CocheAnimee, IllustrationFacture } from "./illustrations";
@@ -322,18 +324,38 @@ async function Contenu() {
   );
 }
 
-export default function Accueil() {
+/** Visiteur : la page d'accueil publique. Connecté : le tableau de bord. */
+async function Racine() {
+  // Sans cookie de session, inutile d'interroger la base : la page d'accueil s'affiche tout de suite.
+  const jar = await cookies();
+  const aUneSession = jar.getAll().some((c) => c.name.includes("-auth-token"));
+  if (!aUneSession) return <PageAccueil />;
+
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return <PageAccueil />;
+
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-6">
       <div className="mx-auto w-full max-w-xl space-y-5">
-        <Suspense
-          fallback={
-            <Squelette />
-          }
-        >
-          <Contenu />
-        </Suspense>
+        <Contenu />
       </div>
     </main>
+  );
+}
+
+export default function Accueil() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-slate-50 px-4 py-6">
+          <div className="mx-auto w-full max-w-xl">
+            <Squelette />
+          </div>
+        </main>
+      }
+    >
+      <Racine />
+    </Suspense>
   );
 }

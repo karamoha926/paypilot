@@ -9,6 +9,13 @@ import Logo from "../logo";
 
 function traduireErreur(message: string): string {
   const m = message.toLowerCase();
+  if (
+    m.includes("signups not allowed") ||
+    m.includes("signup is disabled") ||
+    m.includes("signup_disabled")
+  ) {
+    return "Les inscriptions sont fermées pour le moment. Écrivez-nous pour demander un accès à l’essai.";
+  }
   if (m.includes("rate limit") || m.includes("too many")) {
     return "Trop de tentatives. Attendez quelques minutes avant de réessayer.";
   }
