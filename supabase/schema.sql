@@ -258,3 +258,11 @@ revoke execute on function public.handle_new_user() from public, anon, authentic
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+-- ---------------------------------------------------------------------
+-- 11. DROITS DU SERVEUR (client administrateur : verifications du matin,
+--     suppression de compte). Explicites pour ne dependre d'aucun reglage par defaut.
+-- ---------------------------------------------------------------------
+grant select, insert, update, delete on
+  public.companies, public.contacts, public.invoices,
+  public.reminders, public.email_templates, public.daily_runs
+  to service_role;
