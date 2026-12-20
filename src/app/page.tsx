@@ -326,6 +326,9 @@ async function Contenu() {
 
 /** Visiteur : la page d'accueil publique. Connecté : le tableau de bord. */
 async function Racine() {
+  // Page propre à chaque visiteur : calculée à chaque visite, jamais préparée à l’avance.
+  await connection();
+
   // Sans cookie de session, inutile d'interroger la base : la page d'accueil s'affiche tout de suite.
   const jar = await cookies();
   const aUneSession = jar.getAll().some((c) => c.name.includes("-auth-token"));
