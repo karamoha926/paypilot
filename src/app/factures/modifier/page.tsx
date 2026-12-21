@@ -23,13 +23,13 @@ type Ligne = {
 type Params = Promise<{ facture?: string }>;
 
 const BOUTON_SECONDAIRE =
-  "flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50";
+  "flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas";
 
 function Message({ titre, texte }: { titre: string; texte: string }) {
   return (
-    <div className="rounded-2xl bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-[#0f1f3d]">{titre}</h1>
-      <p className="mt-3 text-base text-slate-600">{texte}</p>
+    <div className="rounded-2xl bg-surface p-6 shadow-sm">
+      <h1 className="text-2xl font-bold text-ink">{titre}</h1>
+      <p className="mt-3 text-base text-muted">{texte}</p>
       <Link href="/factures" className={`${BOUTON_SECONDAIRE} mt-6`}>
         Retour à mes factures
       </Link>
@@ -106,11 +106,11 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
         typeLibelle={typeLibelle}
         initial={initial}
       />
-      <div className="mx-auto w-full max-w-md rounded-2xl bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-bold text-[#0f1f3d]">
+      <div className="mx-auto w-full max-w-md rounded-2xl bg-surface p-6 shadow-sm">
+        <h2 className="text-lg font-bold text-ink">
           Supprimer cette facture
         </h2>
-        <p className="mb-4 mt-1 text-sm text-slate-600">
+        <p className="mb-4 mt-1 text-sm text-muted">
           Possible uniquement si aucun message n’a été envoyé pour elle.
         </p>
         <BoutonSupprimer
@@ -124,7 +124,7 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
 
 export default function PageModifier({ searchParams }: { searchParams: Params }) {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8">
+    <main className="min-h-screen bg-canvas px-4 py-8">
       <Suspense
         fallback={
           <Squelette />

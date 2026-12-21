@@ -16,7 +16,7 @@ const DECLENCHEURS = {
   j_plus_30: "À partir de 30 jours de retard",
 } as const;
 
-const CARTE = "rounded-2xl bg-white p-5 shadow-sm";
+const CARTE = "rounded-2xl bg-surface p-5 shadow-sm";
 
 async function Contenu() {
   // Cette page dépend de l'utilisateur connecté : calculée à chaque visite.
@@ -43,7 +43,7 @@ async function Contenu() {
     return (
       <p
         role="alert"
-        className="rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+        className="rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
       >
         Impossible de charger vos réglages. Réessayez dans un instant.
       </p>
@@ -55,10 +55,10 @@ async function Contenu() {
   return (
     <div className="space-y-5">
       <div className={CARTE}>
-        <h1 className="text-2xl font-bold text-[#0f1f3d]">
+        <h1 className="text-2xl font-bold text-ink">
           Messages de relance
         </h1>
-        <p className="mt-2 text-base text-slate-600">
+        <p className="mt-2 text-base text-muted">
           Personnalisez le texte de chaque message et choisissez ceux que la
           tâche du matin doit préparer. Les variables{" "}
           <strong>{"{client}"}</strong>, <strong>{"{montant}"}</strong>,{" "}
@@ -66,12 +66,12 @@ async function Contenu() {
           <strong>{"{entreprise}"}</strong> sont remplacées par les vraies
           données de chaque facture.
         </p>
-        <p className="mt-3 text-sm text-slate-600">
+        <p className="mt-3 text-sm text-muted">
           Les délais (3, 15 et 30 jours) ne sont pas modifiables pour
           l’instant. Un message désactivé n’est plus préparé automatiquement,
           mais vous pouvez toujours l’envoyer à la main.
         </p>
-        <p className="mt-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-slate-700">
+        <p className="mt-3 rounded-xl bg-warning-soft px-4 py-3 text-sm text-body">
           Vous êtes responsable du contenu de vos messages. Évitez toute menace
           ou mention de pénalités si vous n’êtes pas certain de la règle qui
           s’applique à votre situation.
@@ -107,19 +107,19 @@ async function Contenu() {
 
       <Link
         href="/parametres/matin"
-        className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Que fait Paypilot chaque matin ?
       </Link>
       <Link
         href="/parametres/compte"
-        className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Mon compte et mes données
       </Link>
       <Link
         href="/factures"
-        className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Retour à mes factures
       </Link>
@@ -129,7 +129,7 @@ async function Contenu() {
 
 export default function PageReglageRelances() {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8">
+    <main className="min-h-screen bg-canvas px-4 py-8">
       <div className="mx-auto w-full max-w-xl">
         <Suspense
           fallback={

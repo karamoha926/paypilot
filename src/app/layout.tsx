@@ -1,9 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import ServiceWorker from "./service-worker";
 import BarreNavigation from "./barre-navigation";
 import PiedDePage from "./pied-de-page";
 import { DESCRIPTION, NOM_PRODUIT } from "@/lib/marque";
+import { construireScriptTheme } from "@/lib/theme";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -31,7 +39,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: construireScriptTheme() }} />
+      </head>
       <body>
         {children}
         <PiedDePage />

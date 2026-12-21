@@ -12,53 +12,53 @@ export default function ApercuTableau() {
 
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
-        <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-slate-900/10">
+        <div className="flex items-center gap-2 border-b border-slate-100 bg-canvas px-4 py-3">
           <span className="h-3 w-3 rounded-full bg-red-300" />
           <span className="h-3 w-3 rounded-full bg-amber-300" />
           <span className="h-3 w-3 rounded-full bg-emerald-300" />
-          <span className="ml-3 truncate rounded-md bg-white px-3 py-1 text-xs text-slate-500 ring-1 ring-slate-200">
+          <span className="ml-3 truncate rounded-md bg-surface px-3 py-1 text-xs text-faint ring-1 ring-line">
             paypilot · tableau de bord
           </span>
-          <span className="ml-auto shrink-0 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+          <span className="ml-auto shrink-0 rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-semibold text-warning">
             Données fictives
           </span>
         </div>
 
         <div className="space-y-4 p-5">
           <div>
-            <p className="text-sm text-slate-500">Bonjour</p>
-            <p className="text-xl font-bold text-[#0f1f3d]">{DEMO.entreprise}</p>
+            <p className="text-sm text-faint">Bonjour</p>
+            <p className="text-xl font-bold text-ink">{DEMO.entreprise}</p>
           </div>
 
-          <div className="rounded-xl border border-red-200 bg-red-50 p-4">
-            <p className="font-bold text-red-700">
+          <div className="rounded-xl border border-danger-line bg-danger-soft p-4">
+            <p className="font-bold text-danger">
               {libelleFacturesImpayees(DEMO.factures.length)} en retard
             </p>
-            <p className="mt-1 text-3xl font-bold text-red-700">
+            <p className="mt-1 text-3xl font-bold text-danger">
               <MontantAnime cents={DEMO_TOTAL_CENTS} />
             </p>
-            <p className="text-red-700">à encaisser en retard</p>
+            <p className="text-danger">à encaisser en retard</p>
           </div>
 
           <div>
-            <p className="font-bold text-[#0f1f3d]">À relancer aujourd’hui</p>
+            <p className="font-bold text-ink">À relancer aujourd’hui</p>
             <ul className="mt-2 space-y-2">
               {aRelancer.map((f) => (
                 <li
                   key={f.id}
-                  className="rounded-xl border border-red-200 bg-red-50 p-3"
+                  className="rounded-xl border border-danger-line bg-danger-soft p-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-[#0f1f3d]">{f.nom}</p>
-                      <p className="text-sm text-slate-600">Facture {f.numero}</p>
+                      <p className="truncate font-semibold text-ink">{f.nom}</p>
+                      <p className="text-sm text-muted">Facture {f.numero}</p>
                     </div>
-                    <p className="shrink-0 font-bold text-[#0f1f3d]">
+                    <p className="shrink-0 font-bold text-ink">
                       {formatCents(f.montantCents)}
                     </p>
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-red-700">
+                  <p className="mt-1 text-sm font-semibold text-danger">
                     {LIBELLES_PALIERS[f.palier]} · {libelleRetard(f.joursDeRetard)}
                   </p>
                 </li>
@@ -68,15 +68,15 @@ export default function ApercuTableau() {
         </div>
       </div>
 
-      <div className="absolute -bottom-5 left-4 hidden items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-lg ring-1 ring-slate-200 sm:flex">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+      <div className="absolute -bottom-5 left-4 hidden items-center gap-3 rounded-xl bg-surface px-4 py-3 shadow-lg ring-1 ring-line sm:flex">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-soft text-brand-text">
           <IconeAccueil nom="coche" className="h-5 w-5" />
         </span>
         <span className="text-sm">
-          <strong className="block text-[#0f1f3d]">
+          <strong className="block text-ink">
             {DEMO.factures.length} messages préparés
           </strong>
-          <span className="text-slate-500">en attente de votre validation</span>
+          <span className="text-faint">en attente de votre validation</span>
         </span>
       </div>
     </div>

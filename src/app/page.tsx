@@ -34,11 +34,11 @@ type Ligne = {
   contacts: { name: string } | { name: string }[] | null;
 };
 
-const CARTE = "rounded-2xl bg-white p-5 shadow-sm";
+const CARTE = "rounded-2xl bg-surface p-5 shadow-sm";
 const BOUTON_PRINCIPAL =
-  "flex h-12 w-full items-center justify-center rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700";
+  "flex h-12 w-full items-center justify-center rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover";
 const BOUTON_SECONDAIRE =
-  "flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50";
+  "flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas";
 
 const estDirection = (v: string): v is Direction =>
   v === "a_encaisser" || v === "a_payer";
@@ -51,10 +51,10 @@ function Visiteur() {
   return (
     <div className={CARTE}>
       <Logo className="mb-5" />
-      <h1 className="text-2xl font-bold text-[#0f1f3d]">
+      <h1 className="text-2xl font-bold text-ink">
         Récupérez vos impayés sans relancer vous-même
       </h1>
-      <p className="mt-3 text-base text-slate-600">
+      <p className="mt-3 text-base text-muted">
         Suivez vos factures et envoyez vos relances en quelques clics.
       </p>
       <div className="mt-6 space-y-3">
@@ -84,7 +84,7 @@ function ProchaineEcheance({
     daysUntilDue: bilan.prochaineEcheanceJours,
   }).toLowerCase();
   return (
-    <p className="mt-1 text-base text-slate-700">
+    <p className="mt-1 text-base text-body">
       {libelle} : {formatDateFr(bilan.prochaineEcheance)} ({quand})
     </p>
   );
@@ -94,17 +94,17 @@ function BlocFournisseurs({ bilan }: { bilan: BilanCategorie }) {
   if (bilan.retardCount + bilan.avenirCount === 0) return null;
   return (
     <section className={CARTE}>
-      <h2 className="text-xl font-bold text-[#0f1f3d]">
+      <h2 className="text-xl font-bold text-ink">
         À payer à mes fournisseurs
       </h2>
       {bilan.retardCount > 0 && (
-        <p className="mt-2 text-base font-semibold text-red-700">
+        <p className="mt-2 text-base font-semibold text-danger">
           {libelleFacturesImpayees(bilan.retardCount)} en retard :{" "}
           {formatCents(bilan.retardTotalCents)}
         </p>
       )}
       {bilan.avenirCount > 0 && (
-        <p className="mt-2 text-base text-[#0f1f3d]">
+        <p className="mt-2 text-base text-ink">
           À venir : <strong>{formatCents(bilan.avenirTotalCents)}</strong> (
           {nbFactures(bilan.avenirCount)})
         </p>
@@ -159,7 +159,7 @@ async function Contenu() {
     return (
       <p
         role="alert"
-        className="rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+        className="rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
       >
         Impossible de charger vos factures. Réessayez dans un instant.
       </p>
@@ -188,8 +188,8 @@ async function Contenu() {
 
   const entete = (
     <div>
-      <p className="text-base text-slate-600">Bonjour</p>
-      <h1 className="text-2xl font-bold text-[#0f1f3d]">{nomEntreprise}</h1>
+      <p className="text-base text-muted">Bonjour</p>
+      <h1 className="text-2xl font-bold text-ink">{nomEntreprise}</h1>
     </div>
   );
 
@@ -200,10 +200,10 @@ async function Contenu() {
         {entete}
         <div className={`${CARTE} text-center`}>
           <IllustrationFacture />
-          <p className="text-xl font-bold text-[#0f1f3d]">
+          <p className="text-xl font-bold text-ink">
             Bienvenue ! Commençons.
           </p>
-          <p className="mt-2 text-base text-slate-600">
+          <p className="mt-2 text-base text-muted">
             Ajoutez une facture pour suivre ce qu’on vous doit.
           </p>
           <Link href="/factures/nouvelle" className={`${BOUTON_PRINCIPAL} mt-5`}>
@@ -228,17 +228,17 @@ async function Contenu() {
         {entete}
         <div
           role="alert"
-          className="rounded-2xl border border-red-200 bg-red-50 p-5"
+          className="rounded-2xl border border-danger-line bg-danger-soft p-5"
         >
-          <p className="text-lg font-bold text-red-700">
+          <p className="text-lg font-bold text-danger">
             {libelleFacturesImpayees(ae.retardCount)} en retard
           </p>
-          <p className="mt-1 text-3xl font-bold text-red-700">
+          <p className="mt-1 text-3xl font-bold text-danger">
             <MontantAnime cents={ae.retardTotalCents} />
           </p>
-          <p className="text-base text-red-700">à encaisser en retard</p>
+          <p className="text-base text-danger">à encaisser en retard</p>
           {ae.avenirCount > 0 && (
-            <p className="mt-3 text-sm text-slate-700">
+            <p className="mt-3 text-sm text-body">
               Et {formatCents(ae.avenirTotalCents)} à venir.
             </p>
           )}
@@ -247,7 +247,7 @@ async function Contenu() {
         <ARelancer />
 
         <section className={CARTE}>
-          <h2 className="text-xl font-bold text-[#0f1f3d]">
+          <h2 className="text-xl font-bold text-ink">
             Factures en retard
           </h2>
           <ul className="mt-3 space-y-3">
@@ -256,22 +256,22 @@ async function Contenu() {
               return (
                 <li
                   key={r.id}
-                  className="rounded-xl border border-red-200 bg-red-50 p-4"
+                  className="rounded-xl border border-danger-line bg-danger-soft p-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-base font-semibold text-[#0f1f3d]">
+                      <p className="truncate text-base font-semibold text-ink">
                         {info?.nom ?? "Contact inconnu"}
                       </p>
-                      <p className="text-sm text-slate-600">
+                      <p className="text-sm text-muted">
                         Facture {info?.numero ?? ""}
                       </p>
                     </div>
-                    <p className="shrink-0 text-base font-bold text-[#0f1f3d]">
+                    <p className="shrink-0 text-base font-bold text-ink">
                       {formatCents(r.amountCents)}
                     </p>
                   </div>
-                  <p className="mt-2 text-sm font-semibold text-red-700">
+                  <p className="mt-2 text-sm font-semibold text-danger">
                     {libelleRetard(r.daysLate)}
                   </p>
                 </li>
@@ -279,7 +279,7 @@ async function Contenu() {
             })}
           </ul>
           {reste > 0 && (
-            <p className="mt-3 text-sm text-slate-600">
+            <p className="mt-3 text-sm text-muted">
               … et {nbFactures(reste)} de plus dans « Voir toutes mes factures ».
             </p>
           )}
@@ -295,14 +295,14 @@ async function Contenu() {
   return (
     <>
       {entete}
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+      <div className="rounded-2xl border border-brand-line bg-brand-soft p-5">
         <div className="flex items-center gap-3">
           <CocheAnimee />
-          <p className="text-2xl font-bold text-emerald-800">Tout est à jour</p>
+          <p className="text-2xl font-bold text-brand-text">Tout est à jour</p>
         </div>
         {ae.avenirCount > 0 ? (
           <>
-            <p className="mt-2 text-base text-[#0f1f3d]">
+            <p className="mt-2 text-base text-ink">
               À encaisser prochainement :{" "}
               <strong><MontantAnime cents={ae.avenirTotalCents} /></strong> (
               {nbFactures(ae.avenirCount)})
@@ -310,7 +310,7 @@ async function Contenu() {
             <ProchaineEcheance bilan={ae} libelle="Prochaine échéance" />
           </>
         ) : (
-          <p className="mt-2 text-base text-slate-700">
+          <p className="mt-2 text-base text-body">
             Aucune somme à encaisser en attente.
           </p>
         )}
@@ -339,7 +339,7 @@ async function Racine() {
   if (!data.user) return <PageAccueil />;
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-6">
+    <main className="min-h-screen bg-canvas px-4 py-6">
       <div className="mx-auto w-full max-w-xl space-y-5">
         <Contenu />
       </div>
@@ -351,7 +351,7 @@ export default function Accueil() {
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen bg-slate-50 px-4 py-6">
+        <main className="min-h-screen bg-canvas px-4 py-6">
           <div className="mx-auto w-full max-w-xl">
             <Squelette />
           </div>

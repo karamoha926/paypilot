@@ -36,7 +36,7 @@ export default function BoutonSupprimer({
         {erreur && (
           <p
             role="alert"
-            className="mb-3 rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+            className="mb-3 rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
           >
             {erreur}
           </p>
@@ -47,7 +47,7 @@ export default function BoutonSupprimer({
             setErreur("");
             setConfirmation(true);
           }}
-          className="h-12 w-full rounded-xl border border-red-300 bg-white text-base font-semibold text-red-700 hover:bg-red-50"
+          className="h-12 w-full rounded-xl border border-danger-line bg-surface text-base font-semibold text-danger hover:bg-danger-soft"
         >
           Supprimer cette facture
         </button>
@@ -56,11 +56,11 @@ export default function BoutonSupprimer({
   }
 
   return (
-    <div className="rounded-2xl border border-red-200 bg-red-50 p-5">
-      <p className="text-base font-semibold text-[#0f1f3d]">
+    <div className="rounded-2xl border border-danger-line bg-danger-soft p-5">
+      <p className="text-base font-semibold text-ink">
         Supprimer {description} ?
       </p>
-      <p className="mt-2 text-base text-slate-700">
+      <p className="mt-2 text-base text-body">
         Cette action est définitive. Si la facture est simplement réglée,
         utilisez plutôt « Déjà payée ».
       </p>
@@ -69,7 +69,7 @@ export default function BoutonSupprimer({
           type="button"
           onClick={() => setConfirmation(false)}
           disabled={enCours}
-          className="h-12 rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] disabled:opacity-60"
+          className="h-12 rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink disabled:opacity-60"
         >
           Annuler
         </button>
@@ -77,7 +77,7 @@ export default function BoutonSupprimer({
           type="button"
           onClick={confirmer}
           disabled={enCours}
-          className="h-12 rounded-xl bg-red-600 text-base font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+          className="h-12 rounded-xl bg-danger-solid text-base font-semibold text-white hover:bg-danger-solid-hover disabled:opacity-60"
         >
           {enCours ? "Suppression..." : "Oui, supprimer"}
         </button>

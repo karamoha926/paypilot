@@ -1,0 +1,112 @@
+﻿
+> relances-factures@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90mC:/Users/user/Documents/saas/relances-factures[39m
+
+ [31mÔØ»[39m src/lib/offre.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 33[2mms[22m[39m
+   [32mÔ£ô[39m navigation de la page d'accueil [2m(1)[22m
+     [32mÔ£ô[39m propose Accueil, Fonctionnalit├®s, Tarifs et FAQ, vers des sections qui existent[32m 7[2mms[22m[39m
+   [32mÔ£ô[39m ctaPrincipal [2m(1)[22m
+     [32mÔ£ô[39m m├¿ne ├á l'inscription, ou ├á une demande d'acc├¿s par email[32m 1[2mms[22m[39m
+   [31mÔØ»[39m contenu de la page d'accueil [2m(4)[22m
+     [32mÔ£ô[39m reprend exactement le titre et la description voulus[32m 1[2mms[22m[39m
+     [32mÔ£ô[39m est complet et sans doublon[32m 2[2mms[22m[39m
+     [32mÔ£ô[39m a une d├®monstration coh├®rente[32m 1[2mms[22m[39m
+[31m     [31m├ù[31m ne promet rien que le produit ne fait pas[39m[32m 17[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/design/jetons.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/reminders/liste.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/reminders/planning.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+node.exe : [90mstderr[2m | src/lib/email/envoi.test.ts[2m > [22m[2menvoyerEmail[2m > 
+[22m[2mexplique un refus du service
+Au caractère Ligne:1 : 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([90mstderr[2m...efus du service:String) [], RemoteEx 
+   ception
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[22m[39mErreur du service d'envoi : [33m403[39m validation_error
+
+ [32mÔ£ô[39m src/lib/invoices/import/lecture.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+[90mstderr[2m | src/lib/email/envoi.test.ts[2m > [22m[2menvoyerEmail[2m > [22m[2mexplique 
+la limite d'envoi atteinte
+[22m[39mErreur du service d'envoi : [33m429[39m rate_limit_exceeded
+
+[90mstderr[2m | src/lib/email/envoi.test.ts[2m > [22m[2menvoyerEmail[2m > [22m[2mexplique 
+une indisponibilit├® du service
+[22m[39mErreur du service d'envoi : [33m500[39m internal_server_error
+
+ [32mÔ£ô[39m src/lib/daily/executer.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+[90mstderr[2m | src/lib/email/envoi.test.ts[2m > [22m[2menvoyerEmail[2m > [22m[2mn'accepte 
+pas une r├®ponse sans identifiant comme un envoi r├®ussi
+[22m[39mR├®ponse du service d'envoi sans identifiant.
+
+ [32mÔ£ô[39m src/lib/dashboard/calcul.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+[90mstderr[2m | src/lib/email/envoi.test.ts[2m > [22m[2menvoyerEmail[2m > [22m[2mg├¿re une 
+panne r├®seau sans jamais r├®v├®ler la cl├®
+[22m[39mImpossible de joindre le service d'envoi.
+
+ [32mÔ£ô[39m src/lib/email/envoi.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32mÔ£ô[39m src/app/factures/relance/envoyer.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/daily/recap-donnees.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/daily/recap-envoi.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/invoices/validation.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/reminders/modeles.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/reminders/reconciliation.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/invoices/dates.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/reminders/planning-actifs.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/reminders/personnalisation.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/invoices/import/preparation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/pwa/pwa.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/daily/explication.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/daily/recap.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/invoices/historique.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/invoices/import/csv.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/legal.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/navigation.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/money.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/compte/compte.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/theme.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/reminders/palier.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/invoices/suppression.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/animation.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/marque.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/reminders/restauration.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/invoices/affichage.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/daily/auth.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32mÔ£ô[39m src/lib/invoices/saisie.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[31mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[39m[1m[41m Failed Tests 1 [49m[22m[31mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[39m
+
+[41m[1m FAIL [22m[49m src/lib/offre.test.ts[2m > [22mcontenu de la page d'accueil[2m > 
+[22mne promet rien que le produit ne fait pas
+[31m[1mAssertionError[22m: expected 'Utilisez-vous lÔÇÖintelligence artificiÔÇª' to match 
+/\b(aucune|non)\b/i[39m
+
+[32m- Expected:[39m
+/\b(aucune|non)\b/i
+
+[31m+ Received:[39m
+"Utilisez-vous lÔÇÖintelligence artificielle ?"
+
+[36m [2mÔØ»[22m src/lib/offre.test.ts:[2m86:43[22m[39m
+    [90m 84|[39m     const ia = textes.filter((t) => /intelligence artificielle/i.test(ÔÇª
+    [90m 85|[39m     expect(ia.length).toBeGreaterThan(0);
+    [90m 86|[39m     for (const texte of ia) expect(texte).toMatch(/\b(aucune|non)\b/i);
+    [90m   |[39m                                           [31m^[39m
+    [90m 87|[39m   });
+    [90m 88|[39m });
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[1/1]ÔÄ»[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m35 passed[39m[22m[90m (36)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m217 passed[39m[22m[90m (218)[39m
+[2m   Start at [22m 21:31:33
+[2m   Duration [22m 1.82s[2m (import 46%, transform 30%, tests 15%, worker 8%)[22m
+
+[2m    Isolate [22m [33m36 workers spawned[39m[2m ┬À ~346ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~787ms faster with [22m[33misolate: false[39m[2m ÔÇö reuses workers across files instead of one per file[22m
+

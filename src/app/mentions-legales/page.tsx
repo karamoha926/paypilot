@@ -50,8 +50,8 @@ export default function MentionsLegales() {
         <p>Le site et ses données sont hébergés par :</p>
         <ul className="space-y-3">
           {hebergeurs.map((h) => (
-            <li key={h.cle} className="rounded-xl border border-slate-200 p-4">
-              <p className="font-semibold text-[#0f1f3d]">{h.nom}</p>
+            <li key={h.cle} className="rounded-xl border border-line p-4">
+              <p className="font-semibold text-ink">{h.nom}</p>
               <p className="text-sm">{h.role}</p>
               <p className="text-sm">
                 Adresse : <Valeur texte={h.adresse} />
@@ -78,7 +78,7 @@ export default function MentionsLegales() {
       <Section titre="Données personnelles">
         <p>
           Le traitement de vos données est détaillé dans la{" "}
-          <Link href="/confidentialite" className="font-semibold text-emerald-700 underline">
+          <Link href="/confidentialite" className="font-semibold text-brand-text underline">
             politique de confidentialité
           </Link>
           .

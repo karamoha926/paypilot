@@ -6,15 +6,15 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import ImportClient from "./import-client";
 
-const CARTE = "rounded-2xl bg-white p-5 shadow-sm";
+const CARTE = "rounded-2xl bg-surface p-5 shadow-sm";
 
 function Aide() {
   return (
     <section className={CARTE}>
-      <h2 className="text-lg font-bold text-[#0f1f3d]">
+      <h2 className="text-lg font-bold text-ink">
         Comment préparer votre fichier
       </h2>
-      <ol className="mt-3 list-decimal space-y-2 pl-5 text-base text-slate-700">
+      <ol className="mt-3 list-decimal space-y-2 pl-5 text-base text-body">
         <li>
           Dans Excel : <strong>Fichier</strong>, puis{" "}
           <strong>Enregistrer sous</strong>, puis{" "}
@@ -43,7 +43,7 @@ function Aide() {
       <a
         href="/exemple-import-factures.csv"
         download
-        className="mt-4 flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="mt-4 flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Télécharger un fichier d’exemple
       </a>
@@ -67,7 +67,7 @@ async function Protege() {
       <Aide />
       <Link
         href="/factures"
-        className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Retour à mes factures
       </Link>
@@ -77,7 +77,7 @@ async function Protege() {
 
 export default function PageImport() {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8">
+    <main className="min-h-screen bg-canvas px-4 py-8">
       <div className="mx-auto w-full max-w-xl">
         <Suspense
           fallback={

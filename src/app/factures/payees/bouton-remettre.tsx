@@ -43,12 +43,12 @@ export default function BoutonRemettre({
             setErreur("");
             setConfirmation(true);
           }}
-          className="h-12 w-full rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+          className="h-12 w-full rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
         >
           Remettre à payer
         </button>
         {erreur && (
-          <p role="alert" className="mt-2 text-sm text-red-700">
+          <p role="alert" className="mt-2 text-sm text-danger">
             {erreur}
           </p>
         )}
@@ -57,8 +57,8 @@ export default function BoutonRemettre({
   }
 
   return (
-    <div ref={racine} className="mt-3 rounded-xl bg-emerald-50 p-3">
-      <p className="text-base text-[#0f1f3d]">
+    <div ref={racine} className="mt-3 rounded-xl bg-brand-soft p-3">
+      <p className="text-base text-ink">
         Remettre {description} à payer ? Elle réapparaîtra dans vos factures à
         suivre.
       </p>
@@ -67,7 +67,7 @@ export default function BoutonRemettre({
           type="button"
           onClick={() => setConfirmation(false)}
           disabled={enCours}
-          className="h-12 rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] disabled:opacity-60"
+          className="h-12 rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink disabled:opacity-60"
         >
           Annuler
         </button>
@@ -75,7 +75,7 @@ export default function BoutonRemettre({
           type="button"
           onClick={confirmer}
           disabled={enCours}
-          className="h-12 rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="h-12 rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover disabled:opacity-60"
         >
           {enCours ? "Enregistrement..." : "Oui, remettre"}
         </button>

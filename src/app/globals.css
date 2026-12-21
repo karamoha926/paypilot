@@ -1,29 +1,202 @@
 @import "tailwindcss";
 
-/* Identité visuelle : bleu nuit pour le texte, vert pour l'action, rouge pour les retards. */
+/*
+ * Système de design Paypilot.
+ * Les couleurs sont des « jetons » qui prennent une valeur claire ou sombre.
+ *   À utiliser : bg-surface, bg-canvas, text-ink, text-muted, border-line, bg-brand...
+ *   À ne plus utiliser : text-slate-600, bg-white, text-[#0f1f3d]... (un test le vérifie).
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --fond: #f8fafc;
-  --texte: #0f1f3d;
-  --vert: #059669;
-}
-
-html {
   color-scheme: light;
-  -webkit-tap-highlight-color: transparent;
+  --canvas: #f8fafc;
+  --surface: #ffffff;
+  --subtle: #f1f5f9;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --ink: #0f1f3d;
+  --body: #334155;
+  --muted: #475569;
+  --faint: #64748b;
+  --navy: #0f1f3d;
+  --brand: #059669;
+  --brand-hover: #047857;
+  --brand-text: #047857;
+  --brand-soft: #ecfdf5;
+  --brand-line: #a7f3d0;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-line: #fecaca;
+  --danger-solid: #dc2626;
+  --danger-solid-hover: #b91c1c;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --warning-line: #fcd34d;
+  --ombre-survol: 0 2px 10px rgb(15 31 61 / 0.08);
 }
 
-body {
-  background: var(--fond);
-  color: var(--texte);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0b1220;
+  --surface: #111a2e;
+  --subtle: #18233b;
+  --line: #243049;
+  --line-strong: #34425f;
+  --ink: #f1f5f9;
+  --body: #cbd5e1;
+  --muted: #a3b1c6;
+  --faint: #8493ab;
+  --navy: #12264a;
+  --brand: #059669;
+  --brand-hover: #0b9b6a;
+  --brand-text: #6ee7b7;
+  --brand-soft: color-mix(in srgb, #10b981 14%, #111a2e);
+  --brand-line: color-mix(in srgb, #10b981 35%, #111a2e);
+  --danger: #fca5a5;
+  --danger-soft: color-mix(in srgb, #ef4444 14%, #111a2e);
+  --danger-line: color-mix(in srgb, #ef4444 38%, #111a2e);
+  --danger-solid: #dc2626;
+  --danger-solid-hover: #ef4444;
+  --warning: #fcd34d;
+  --warning-soft: color-mix(in srgb, #f59e0b 14%, #111a2e);
+  --warning-line: color-mix(in srgb, #f59e0b 38%, #111a2e);
+  --ombre-survol: 0 2px 12px rgb(0 0 0 / 0.4);
 }
 
-/* Contour bien visible pour la navigation au clavier. */
-:focus-visible {
-  outline: 3px solid var(--vert);
-  outline-offset: 2px;
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-navy: var(--navy);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-text: var(--brand-text);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --color-danger-solid: var(--danger-solid);
+  --color-danger-solid-hover: var(--danger-solid-hover);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-line: var(--warning-line);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Coins légèrement arrondis et ombres discrètes. */
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.875rem;
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Chiffres de même largeur : les montants s'alignent. */
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 28%, transparent);
+  }
+  ::placeholder {
+    color: var(--faint);
+    opacity: 1;
+  }
+  input,
+  textarea,
+  select {
+    color: var(--ink);
+  }
+  input:-webkit-autofill,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: 0 0 0 1000px var(--surface) inset;
+  }
+  /* Contour bien visible pour la navigation au clavier. */
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Composants : appliqués selon les classes déjà utilisées dans l'application. */
+@layer components {
+  /* Cartes : fin contour (indispensable en thème sombre) et ombre discrète. */
+  [class~="rounded-2xl"][class~="shadow-sm"] {
+    border: 1px solid var(--line);
+  }
+
+  /* Bouton principal (vert) */
+  :is(button, a)[class~="bg-brand"] {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, white 14%, var(--brand)),
+      var(--brand)
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 1px 2px rgb(4 120 87 / 0.4);
+  }
+  :is(button, a)[class~="bg-brand"]:hover:not(:disabled) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      0 8px 18px -6px rgb(5 150 105 / 0.55);
+  }
+
+  /* Bouton de suppression (rouge) */
+  :is(button, a)[class~="bg-danger-solid"] {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, white 12%, var(--danger-solid)),
+      var(--danger-solid)
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 1px 2px rgb(185 28 28 / 0.4);
+  }
+  :is(button, a)[class~="bg-danger-solid"]:hover:not(:disabled) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      0 8px 18px -6px rgb(220 38 38 / 0.5);
+  }
+
+  /* Bouton secondaire (contour gris) */
+  :is(button, a)[class~="border-line-strong"][class~="bg-surface"] {
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+  }
+  :is(button, a)[class~="border-line-strong"][class~="bg-surface"]:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--ink) 22%, var(--line-strong));
+  }
+
+  :is(button, a):disabled {
+    cursor: not-allowed;
+  }
 }
 
 @keyframes apparition {
@@ -64,41 +237,86 @@ body {
   button,
   a {
     transition:
-      transform 0.12s ease,
+      transform 0.15s ease,
       background-color 0.15s ease,
-      border-color 0.15s ease;
+      border-color 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.2s ease;
   }
   button:active:not(:disabled),
   main a[class*="rounded-xl"]:active {
     transform: scale(0.98);
   }
 }
-/* Coche qui se dessine (etat "Tout est a jour"). Sans animation, elle est affichee en entier. */
-.coche-cercle { stroke-dasharray: 114; }
-.coche-trait { stroke-dasharray: 27; }
 
-@keyframes tracer-cercle { from { stroke-dashoffset: 114; } to { stroke-dashoffset: 0; } }
-@keyframes tracer-trait { from { stroke-dashoffset: 27; } to { stroke-dashoffset: 0; } }
+/* Survol (souris) : les boutons se soulèvent très légèrement. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(button, a)[class~="bg-brand"]:hover:not(:active):not(:disabled),
+  :is(button, a)[class~="bg-danger-solid"]:hover:not(:active):not(:disabled),
+  :is(button, a)[class~="border-line-strong"][class~="bg-surface"]:hover:not(:active):not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+/* Coche qui se dessine (état "Tout est à jour"). Sans animation, elle est affichée en entier. */
+.coche-cercle {
+  stroke-dasharray: 114;
+}
+.coche-trait {
+  stroke-dasharray: 27;
+}
+
+@keyframes tracer-cercle {
+  from {
+    stroke-dashoffset: 114;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tracer-trait {
+  from {
+    stroke-dashoffset: 27;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .coche-cercle { animation: tracer-cercle 0.6s ease-out 0.2s both; }
-  .coche-trait { animation: tracer-trait 0.35s ease-out 0.7s both; }
-}
-/* Formes grises de chargement : fixes, puis qui brillent doucement si le mouvement est permis. */
-.squelette { background: #e2e8f0; }
-@keyframes briller {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  .coche-cercle {
+    animation: tracer-cercle 0.6s ease-out 0.2s both;
+  }
+  .coche-trait {
+    animation: tracer-trait 0.35s ease-out 0.7s both;
+  }
 }
 
-/* Petits details de confort */
-input, textarea, select {
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+/* Formes grises de chargement : fixes, puis qui brillent doucement si le mouvement est permis. */
+.squelette {
+  background: var(--line);
+}
+@keyframes briller {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Petits détails de confort */
+input,
+textarea,
+select {
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   main .squelette.squelette {
-    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background: linear-gradient(90deg, var(--line) 25%, var(--subtle) 50%, var(--line) 75%);
     background-size: 200% 100%;
     animation:
       apparition 0.4s cubic-bezier(0.22, 1, 0.36, 1) both,
@@ -106,22 +324,30 @@ input, textarea, select {
   }
 }
 
-/* Sur ordinateur : une legere ombre au survol des cartes d'une liste. */
+/* Sur ordinateur : une légère ombre au survol des cartes d'une liste. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   main li[class*="rounded-xl"] {
     transition: box-shadow 0.2s ease;
   }
   main li[class*="rounded-xl"]:hover {
-    box-shadow: 0 2px 10px rgb(15 31 61 / 0.08);
+    box-shadow: var(--ombre-survol);
   }
 }
+
 /* Page d'accueil publique */
-[id] { scroll-margin-top: 5rem; }
+[id] {
+  scroll-margin-top: 5rem;
+}
+.page-accueil {
+  font-variant-numeric: normal;
+}
 
 /* La page d'accueil a son propre pied de page : on masque celui de l'application. */
-body:has(.page-accueil) > footer { display: none; }
+body:has(.page-accueil) > footer {
+  display: none;
+}
 
-/* Apparition au defilement (le bloc reste visible sans JavaScript). */
+/* Apparition au défilement (le bloc reste visible sans JavaScript). */
 .rev {
   transition:
     opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
@@ -133,15 +359,33 @@ body:has(.page-accueil) > footer { display: none; }
 }
 
 @keyframes entree-hero {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .hero-anim { animation: entree-hero 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .hero-anim-2 { animation-delay: 0.12s; }
-  .hero-anim-3 { animation-delay: 0.24s; }
-  .hero-anim-4 { animation-delay: 0.36s; }
-  .hero-anim-5 { animation-delay: 0.48s; }
+  html {
+    scroll-behavior: smooth;
+  }
+  .hero-anim {
+    animation: entree-hero 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-anim-2 {
+    animation-delay: 0.12s;
+  }
+  .hero-anim-3 {
+    animation-delay: 0.24s;
+  }
+  .hero-anim-4 {
+    animation-delay: 0.36s;
+  }
+  .hero-anim-5 {
+    animation-delay: 0.48s;
+  }
 }

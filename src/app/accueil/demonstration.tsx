@@ -25,9 +25,9 @@ const ONGLETS = [
 type OngletId = (typeof ONGLETS)[number]["id"];
 
 const FAUX_BOUTON_VERT =
-  "inline-flex h-11 items-center justify-center rounded-xl bg-emerald-600 px-4 text-base font-semibold text-white";
+  "inline-flex h-11 items-center justify-center rounded-xl bg-brand px-4 text-base font-semibold text-white";
 const FAUX_BOUTON_GRIS =
-  "inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-base font-semibold text-[#0f1f3d]";
+  "inline-flex h-11 items-center justify-center rounded-xl border border-line-strong bg-surface px-4 text-base font-semibold text-ink";
 
 export default function Demonstration({
   entreprise,
@@ -71,8 +71,8 @@ export default function Demonstration({
             onKeyDown={(e) => surTouche(e, index)}
             className={`min-h-12 rounded-xl px-2 text-sm font-semibold transition-colors sm:text-base ${
               actif === onglet.id
-                ? "bg-[#0f1f3d] text-white"
-                : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                ? "bg-navy text-white"
+                : "bg-surface text-muted ring-1 ring-line hover:bg-canvas"
             }`}
           >
             {onglet.titre}
@@ -85,31 +85,31 @@ export default function Demonstration({
         role="tabpanel"
         id={`panneau-${actif}`}
         aria-labelledby={`onglet-${actif}`}
-        className="mt-4 animate-[apparition_0.35s_ease-out_both] rounded-2xl border border-slate-200 bg-white p-5 shadow-lg shadow-slate-900/5 motion-reduce:animate-none sm:p-7"
+        className="mt-4 animate-[apparition_0.35s_ease-out_both] rounded-2xl border border-line bg-surface p-5 shadow-lg shadow-slate-900/5 motion-reduce:animate-none sm:p-7"
       >
         {actif === "matin" && (
           <div>
-            <p className="text-sm font-semibold text-slate-500">
+            <p className="text-sm font-semibold text-faint">
               Ce matin, pour {entreprise}
             </p>
-            <h3 className="mt-1 text-xl font-bold text-[#0f1f3d]">
+            <h3 className="mt-1 text-xl font-bold text-ink">
               À relancer aujourd’hui
             </h3>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-muted">
               Paypilot a repéré les retards et préparé un message pour chaque facture.
               Aucun message ne part sans votre confirmation.
             </p>
             <ul className="mt-4 space-y-3">
               {factures.map((f) => (
-                <li key={f.id} className="rounded-xl border border-red-200 bg-red-50 p-4">
+                <li key={f.id} className="rounded-xl border border-danger-line bg-danger-soft p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate font-semibold text-[#0f1f3d]">{f.nom}</p>
-                      <p className="text-sm text-slate-600">Facture {f.numero}</p>
+                      <p className="truncate font-semibold text-ink">{f.nom}</p>
+                      <p className="text-sm text-muted">Facture {f.numero}</p>
                     </div>
-                    <p className="shrink-0 font-bold text-[#0f1f3d]">{f.montant}</p>
+                    <p className="shrink-0 font-bold text-ink">{f.montant}</p>
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-red-700">
+                  <p className="mt-1 text-sm font-semibold text-danger">
                     {f.palier} · {f.retard}
                   </p>
                   <span className={`${FAUX_BOUTON_VERT} mt-3 w-full`}>Voir et envoyer</span>
@@ -121,15 +121,15 @@ export default function Demonstration({
 
         {actif === "relecture" && (
           <div>
-            <h3 className="text-xl font-bold text-[#0f1f3d]">Aperçu de la relance</h3>
-            <p className="mt-1 text-sm text-slate-600">
+            <h3 className="text-xl font-bold text-ink">Aperçu de la relance</h3>
+            <p className="mt-1 text-sm text-muted">
               Vous lisez exactement le message qui partira, et vous pouvez en modifier le texte.
             </p>
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-sm text-slate-500">À : {destinataire}</p>
-              <p className="mt-1 text-sm text-slate-500">Objet</p>
-              <p className="font-semibold text-[#0f1f3d]">{objet}</p>
-              <div className="mt-4 whitespace-pre-wrap rounded-xl bg-white p-4 text-base text-[#0f1f3d] ring-1 ring-slate-200">
+            <div className="mt-4 rounded-xl border border-line bg-canvas p-4">
+              <p className="text-sm text-faint">À : {destinataire}</p>
+              <p className="mt-1 text-sm text-faint">Objet</p>
+              <p className="font-semibold text-ink">{objet}</p>
+              <div className="mt-4 whitespace-pre-wrap rounded-xl bg-surface p-4 text-base text-ink ring-1 ring-line">
                 {message}
               </div>
             </div>
@@ -138,12 +138,12 @@ export default function Demonstration({
 
         {actif === "envoi" && (
           <div>
-            <h3 className="text-xl font-bold text-[#0f1f3d]">Vous décidez</h3>
-            <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-              <p className="text-base font-semibold text-[#0f1f3d]">
+            <h3 className="text-xl font-bold text-ink">Vous décidez</h3>
+            <div className="mt-4 rounded-2xl border border-brand-line bg-brand-soft p-5">
+              <p className="text-base font-semibold text-ink">
                 Confirmer l’envoi de cette relance ?
               </p>
-              <p className="mt-2 text-base text-slate-700">
+              <p className="mt-2 text-base text-body">
                 Le message sera envoyé à {destinataire}.
               </p>
               <div className="mt-4 grid grid-cols-2 gap-2">
@@ -151,9 +151,9 @@ export default function Demonstration({
                 <span className={FAUX_BOUTON_VERT}>Oui, envoyer</span>
               </div>
             </div>
-            <div className="mt-4 rounded-2xl border border-emerald-200 bg-white p-5">
-              <p className="text-lg font-bold text-emerald-800">✓ Relance envoyée</p>
-              <p className="mt-1 text-base text-slate-700">
+            <div className="mt-4 rounded-2xl border border-brand-line bg-surface p-5">
+              <p className="text-lg font-bold text-brand-text">✓ Relance envoyée</p>
+              <p className="mt-1 text-base text-body">
                 L’envoi est enregistré dans l’historique de la facture, avec la date,
                 l’heure et le destinataire.
               </p>
@@ -162,7 +162,7 @@ export default function Demonstration({
         )}
       </div>
 
-      <p className="mt-3 text-center text-sm text-slate-500">
+      <p className="mt-3 text-center text-sm text-faint">
         Démonstration avec des données fictives : aucun message n’est envoyé.
       </p>
     </div>

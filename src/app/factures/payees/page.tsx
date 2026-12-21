@@ -19,9 +19,9 @@ type Ligne = {
 };
 
 const MAX = 50;
-const CARTE = "rounded-2xl bg-white p-5 shadow-sm";
+const CARTE = "rounded-2xl bg-surface p-5 shadow-sm";
 const BOUTON_SECONDAIRE =
-  "flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50";
+  "flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas";
 
 const formatPaiement = new Intl.DateTimeFormat("fr-FR", {
   timeZone: "Europe/Paris",
@@ -50,7 +50,7 @@ async function Contenu() {
     return (
       <p
         role="alert"
-        className="rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+        className="rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
       >
         Impossible de charger vos factures payées. Réessayez dans un instant.
       </p>
@@ -61,11 +61,11 @@ async function Contenu() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-[#0f1f3d]">Factures payées</h1>
+      <h1 className="text-2xl font-bold text-ink">Factures payées</h1>
 
       {lignes.length === 0 ? (
         <div className={CARTE}>
-          <p className="text-base text-slate-600">
+          <p className="text-base text-muted">
             Aucune facture payée pour le moment.
           </p>
         </div>
@@ -78,37 +78,37 @@ async function Contenu() {
               return (
                 <li
                   key={l.id}
-                  className="rounded-xl border border-slate-200 bg-white p-4"
+                  className="rounded-xl border border-line bg-surface p-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-base font-semibold text-[#0f1f3d]">
+                      <p className="truncate text-base font-semibold text-ink">
                         {nom}
                       </p>
-                      <p className="text-sm text-slate-600">
+                      <p className="text-sm text-muted">
                         Facture {l.number} ·{" "}
                         {l.direction === "a_encaisser"
                           ? "À encaisser"
                           : "À payer à un fournisseur"}
                       </p>
                     </div>
-                    <p className="shrink-0 text-base font-bold text-[#0f1f3d]">
+                    <p className="shrink-0 text-base font-bold text-ink">
                       {formatCents(l.amount_cents)}
                     </p>
                   </div>
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <span className="font-semibold text-emerald-700">
+                    <span className="font-semibold text-brand-text">
                       {l.paid_at
                         ? `Payée le ${formatPaiement.format(new Date(l.paid_at))}`
                         : "Payée"}
                     </span>
-                    <span className="text-slate-500">
+                    <span className="text-faint">
                       Échéance : {formatDateFr(l.due_date)}
                     </span>
                   </div>
                   <Link
                     href={`/factures/historique?facture=${l.id}`}
-                    className="mt-3 flex h-12 w-full items-center justify-center text-base font-semibold text-emerald-700 underline"
+                    className="mt-3 flex h-12 w-full items-center justify-center text-base font-semibold text-brand-text underline"
                   >
                     Voir l’historique
                   </Link>
@@ -121,7 +121,7 @@ async function Contenu() {
             })}
           </ul>
           {lignes.length === MAX && (
-            <p className="mt-3 text-sm text-slate-600">
+            <p className="mt-3 text-sm text-muted">
               Les {MAX} dernières factures payées sont affichées.
             </p>
           )}
@@ -137,7 +137,7 @@ async function Contenu() {
 
 export default function PageFacturesPayees() {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8">
+    <main className="min-h-screen bg-canvas px-4 py-8">
       <div className="mx-auto w-full max-w-xl">
         <Suspense
           fallback={

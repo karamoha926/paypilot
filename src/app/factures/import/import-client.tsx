@@ -14,12 +14,12 @@ import {
 } from "./actions";
 
 const TAILLE_MAX = 700_000;
-const CARTE = "rounded-2xl bg-white p-5 shadow-sm";
-const LABEL = "mb-1 block text-sm font-semibold text-[#0f1f3d]";
+const CARTE = "rounded-2xl bg-surface p-5 shadow-sm";
+const LABEL = "mb-1 block text-sm font-semibold text-ink";
 const BOUTON_PRINCIPAL =
-  "h-12 w-full rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700 disabled:opacity-60";
+  "h-12 w-full rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover disabled:opacity-60";
 const BOUTON_SECONDAIRE =
-  "flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50 disabled:opacity-60";
+  "flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas disabled:opacity-60";
 
 const TYPES: Record<string, string> = {
   a_encaisser: "À encaisser",
@@ -95,10 +95,10 @@ export default function ImportClient() {
   return (
     <div className="space-y-5">
       <div className={CARTE}>
-        <h1 className="text-2xl font-bold text-[#0f1f3d]">
+        <h1 className="text-2xl font-bold text-ink">
           Importer des factures
         </h1>
-        <p className="mt-2 text-base text-slate-600">
+        <p className="mt-2 text-base text-muted">
           Choisissez un fichier CSV exporté depuis Excel ou votre logiciel de
           facturation. Rien n’est enregistré avant votre confirmation.
         </p>
@@ -114,15 +114,15 @@ export default function ImportClient() {
               type="file"
               accept=".csv,.txt,text/csv"
               onChange={choisirFichier}
-              className="block w-full text-base text-[#0f1f3d] file:mr-3 file:h-12 file:rounded-xl file:border-0 file:bg-slate-100 file:px-4 file:text-base file:font-semibold file:text-[#0f1f3d]"
+              className="block w-full text-base text-ink file:mr-3 file:h-12 file:rounded-xl file:border-0 file:bg-subtle file:px-4 file:text-base file:font-semibold file:text-ink"
             />
             {nomFichier && (
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-muted">
                 Fichier choisi : {nomFichier}
               </p>
             )}
             {erreurFichier && (
-              <p role="alert" className="mt-1 text-sm text-red-700">
+              <p role="alert" className="mt-1 text-sm text-danger">
                 {erreurFichier}
               </p>
             )}
@@ -139,7 +139,7 @@ export default function ImportClient() {
                 setChoix(e.target.value as ChoixType);
                 reinitialiser();
               }}
-              className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-[#0f1f3d]"
+              className="h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-base text-ink"
             >
               <option value="colonne">Selon la colonne « Type » du fichier</option>
               <option value="a_encaisser">
@@ -165,7 +165,7 @@ export default function ImportClient() {
       {apercu && !apercu.ok && (
         <p
           role="alert"
-          className="rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+          className="rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
         >
           {apercu.message}
         </p>
@@ -175,12 +175,12 @@ export default function ImportClient() {
         <div className={CARTE}>
           <div
             className={`rounded-xl p-4 ${
-              apercu.aImporter > 0 ? "bg-emerald-50" : "bg-amber-50"
+              apercu.aImporter > 0 ? "bg-brand-soft" : "bg-warning-soft"
             }`}
           >
             <p
               className={`text-lg font-bold ${
-                apercu.aImporter > 0 ? "text-emerald-800" : "text-[#0f1f3d]"
+                apercu.aImporter > 0 ? "text-brand-text" : "text-ink"
               }`}
             >
               {apercu.aImporter > 0
@@ -188,7 +188,7 @@ export default function ImportClient() {
                 : "Aucune facture à importer"}
             </p>
             {apercu.totalErreurs > 0 && (
-              <p className="mt-1 text-base text-slate-700">
+              <p className="mt-1 text-base text-body">
                 {apercu.totalErreurs} ligne{pluriel(apercu.totalErreurs)} ne
                 sera{apercu.totalErreurs > 1 ? "ont" : ""} pas importée
                 {pluriel(apercu.totalErreurs)}.
@@ -198,24 +198,24 @@ export default function ImportClient() {
 
           {apercu.exemples.length > 0 && (
             <div className="mt-4">
-              <h2 className="text-base font-bold text-[#0f1f3d]">
+              <h2 className="text-base font-bold text-ink">
                 Aperçu des premières factures
               </h2>
               <ul className="mt-2 space-y-2">
                 {apercu.exemples.map((e) => (
                   <li
                     key={e.ligne}
-                    className="rounded-xl border border-slate-200 p-3"
+                    className="rounded-xl border border-line p-3"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <p className="min-w-0 truncate text-base font-semibold text-[#0f1f3d]">
+                      <p className="min-w-0 truncate text-base font-semibold text-ink">
                         {e.nom}
                       </p>
-                      <p className="shrink-0 text-base font-bold text-[#0f1f3d]">
+                      <p className="shrink-0 text-base font-bold text-ink">
                         {formatCents(e.montantCents)}
                       </p>
                     </div>
-                    <p className="text-sm text-slate-600">
+                    <p className="text-sm text-muted">
                       Facture {e.numero} · {TYPES[e.type] ?? e.type} · échéance{" "}
                       {formatDateFr(e.echeance)}
                     </p>
@@ -227,21 +227,21 @@ export default function ImportClient() {
 
           {apercu.erreurs.length > 0 && (
             <div className="mt-4">
-              <h2 className="text-base font-bold text-red-700">
+              <h2 className="text-base font-bold text-danger">
                 Lignes ignorées
               </h2>
               <ul className="mt-2 space-y-2">
                 {apercu.erreurs.map((e) => (
                   <li
                     key={e.ligne}
-                    className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+                    className="rounded-xl border border-danger-line bg-danger-soft p-3 text-sm text-danger"
                   >
                     <strong>Ligne {e.ligne}</strong> : {e.messages.join(" ")}
                   </li>
                 ))}
               </ul>
               {apercu.totalErreurs > apercu.erreurs.length && (
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="mt-2 text-sm text-muted">
                   … et {apercu.totalErreurs - apercu.erreurs.length} autre
                   {pluriel(apercu.totalErreurs - apercu.erreurs.length)} ligne
                   {pluriel(apercu.totalErreurs - apercu.erreurs.length)}.
@@ -251,7 +251,7 @@ export default function ImportClient() {
           )}
 
           {apercu.colonnesIgnorees.length > 0 && (
-            <p className="mt-4 text-sm text-slate-600">
+            <p className="mt-4 text-sm text-muted">
               Colonnes non reconnues (ignorées) :{" "}
               {apercu.colonnesIgnorees.join(", ")}.
             </p>
@@ -285,24 +285,24 @@ export default function ImportClient() {
       {resultat && !resultat.ok && (
         <p
           role="alert"
-          className="rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+          className="rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
         >
           {resultat.message}
         </p>
       )}
 
       {resultat && resultat.ok && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-          <p className="text-xl font-bold text-emerald-800">
+        <div className="rounded-2xl border border-brand-line bg-brand-soft p-5">
+          <p className="text-xl font-bold text-brand-text">
             ✓ {resultat.message}
           </p>
           {resultat.ignorees > 0 && (
-            <p className="mt-1 text-base text-slate-700">
+            <p className="mt-1 text-base text-body">
               {resultat.ignorees} ligne{pluriel(resultat.ignorees)} ignorée
               {pluriel(resultat.ignorees)}.
             </p>
           )}
-          <p className="mt-2 text-base text-slate-700">
+          <p className="mt-2 text-base text-body">
             Pour les factures déjà en retard, la tâche du matin préparera les
             relances à valider. Aucun message n’est envoyé automatiquement.
           </p>

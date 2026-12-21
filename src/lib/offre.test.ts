@@ -81,7 +81,10 @@ describe("contenu de la page d'accueil", () => {
     for (const texte of textes) expect(texte).not.toMatch(interdits);
 
     // L'intelligence artificielle n'est mentionnée que pour dire qu'on n'en utilise pas.
-    const ia = textes.filter((t) => /intelligence artificielle/i.test(t));
+    // Seules les affirmations comptent : une question n'affirme rien.
+    const ia = textes.filter(
+      (t) => /intelligence artificielle/i.test(t) && !t.trim().endsWith("?")
+    );
     expect(ia.length).toBeGreaterThan(0);
     for (const texte of ia) expect(texte).toMatch(/\b(aucune|non)\b/i);
   });

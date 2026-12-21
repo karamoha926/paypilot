@@ -34,49 +34,49 @@ function CarteFacture({ f }: { f: Facture }) {
   return (
     <li
       className={`rounded-xl border p-4 ${
-        f.enRetard ? "border-red-200 bg-red-50" : "border-slate-200 bg-white"
+        f.enRetard ? "border-danger-line bg-danger-soft" : "border-line bg-surface"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-base font-semibold text-[#0f1f3d]">
+          <p className="truncate text-base font-semibold text-ink">
             {f.nom}
           </p>
-          <p className="text-sm text-slate-600">Facture {f.numero}</p>
+          <p className="text-sm text-muted">Facture {f.numero}</p>
         </div>
-        <p className="shrink-0 text-base font-bold text-[#0f1f3d]">
+        <p className="shrink-0 text-base font-bold text-ink">
           {formatCents(f.montantCents)}
         </p>
       </div>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
         <span
           className={
-            f.enRetard ? "font-semibold text-red-700" : "text-slate-600"
+            f.enRetard ? "font-semibold text-danger" : "text-muted"
           }
         >
           {f.libelle}
         </span>
-        <span className="text-slate-500">
+        <span className="text-faint">
           Échéance : {formatDateFr(f.echeance)}
         </span>
       </div>
       {f.direction === "a_encaisser" && (
         <Link
           href={`/factures/relance?facture=${f.id}`}
-          className="mt-3 flex h-12 w-full items-center justify-center rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700"
+          className="mt-3 flex h-12 w-full items-center justify-center rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover"
         >
           Envoyer la relance
         </Link>
       )}
       <Link
         href={`/factures/modifier?facture=${f.id}`}
-        className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Modifier
       </Link>
       <Link
         href={`/factures/historique?facture=${f.id}`}
-        className="mt-1 flex h-12 w-full items-center justify-center text-base font-semibold text-emerald-700 underline"
+        className="mt-1 flex h-12 w-full items-center justify-center text-base font-semibold text-brand-text underline"
       >
         Voir l’historique
       </Link>
@@ -103,19 +103,19 @@ function Section({
   const enRetard = factures.filter((f) => f.enRetard).length;
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm">
-      <h2 className="text-xl font-bold text-[#0f1f3d]">{titre}</h2>
+    <section className="rounded-2xl bg-surface p-5 shadow-sm">
+      <h2 className="text-xl font-bold text-ink">{titre}</h2>
 
       {factures.length === 0 ? (
-        <p className="mt-3 text-base text-slate-600">{messageVide}</p>
+        <p className="mt-3 text-base text-muted">{messageVide}</p>
       ) : (
         <>
-          <p className="mt-2 text-base text-[#0f1f3d]">
+          <p className="mt-2 text-base text-ink">
             {libelleTotal} :{" "}
             <strong className="text-lg">{formatCents(total)}</strong>
           </p>
           {enRetard > 0 && (
-            <p className="text-sm font-semibold text-red-700">
+            <p className="text-sm font-semibold text-danger">
               dont {enRetard} en retard
             </p>
           )}
@@ -153,7 +153,7 @@ async function Contenu() {
     return (
       <p
         role="alert"
-        className="rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+        className="rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
       >
         Impossible de charger vos factures. Réessayez dans un instant.
       </p>
@@ -186,22 +186,22 @@ async function Contenu() {
 
   if (factures.length === 0) {
     return (
-      <div className="rounded-2xl bg-white p-6 text-center shadow-sm">
-        <h1 className="text-2xl font-bold text-[#0f1f3d]">
+      <div className="rounded-2xl bg-surface p-6 text-center shadow-sm">
+        <h1 className="text-2xl font-bold text-ink">
           Aucune facture pour le moment
         </h1>
-        <p className="mt-3 text-base text-slate-600">
+        <p className="mt-3 text-base text-muted">
           Ajoutez votre première facture pour commencer le suivi.
         </p>
         <Link
           href="/factures/nouvelle"
-          className="mt-6 flex h-12 w-full items-center justify-center rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700"
+          className="mt-6 flex h-12 w-full items-center justify-center rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover"
         >
           Ajouter ma première facture
         </Link>
         <Link
           href="/factures/payees"
-          className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+          className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
         >
           Voir les factures payées
         </Link>
@@ -211,11 +211,11 @@ async function Contenu() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-[#0f1f3d]">Mes factures</h1>
+      <h1 className="text-2xl font-bold text-ink">Mes factures</h1>
 
       <Link
         href="/factures/nouvelle"
-        className="flex h-12 w-full items-center justify-center rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700"
+        className="flex h-12 w-full items-center justify-center rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover"
       >
         Ajouter une facture
       </Link>
@@ -236,24 +236,24 @@ async function Contenu() {
 
       <Link
         href="/factures/payees"
-        className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Voir les factures payées
       </Link>
       <Link
         href="/factures/import"
-        className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Importer des factures (fichier CSV)
       </Link>
       <Link
         href="/parametres/relances"
-        className="flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Régler mes messages de relance
       </Link>
       <p className="text-center text-base">
-        <Link href="/" className="font-semibold text-emerald-700 underline">
+        <Link href="/" className="font-semibold text-brand-text underline">
           Retour à l’accueil
         </Link>
       </p>
@@ -263,7 +263,7 @@ async function Contenu() {
 
 export default function PageFactures() {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8">
+    <main className="min-h-screen bg-canvas px-4 py-8">
       <div className="mx-auto w-full max-w-xl">
         <Suspense
           fallback={

@@ -6,9 +6,9 @@ import Logo from "@/app/logo";
 import { NAV_LIENS, type Cta } from "@/lib/offre";
 
 const LIEN =
-  "rounded-lg px-3 py-2 text-base font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-[#0f1f3d]";
+  "rounded-lg px-3 py-2 text-base font-semibold text-body transition-colors hover:bg-subtle hover:text-ink";
 const BOUTON_CTA =
-  "inline-flex h-11 items-center justify-center rounded-xl bg-emerald-600 px-4 text-base font-semibold text-white hover:bg-emerald-700";
+  "inline-flex h-11 items-center justify-center rounded-xl bg-brand px-4 text-base font-semibold text-white hover:bg-brand-hover";
 
 function LienCta({ cta, className, onClick }: { cta: Cta; className: string; onClick?: () => void }) {
   if (cta.href.startsWith("/")) {
@@ -29,7 +29,7 @@ export default function EnTete({ cta }: { cta: Cta }) {
   const [ouvert, setOuvert] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-surface/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link href="/" aria-label="Paypilot, accueil">
           <Logo taille={36} />
@@ -43,7 +43,7 @@ export default function EnTete({ cta }: { cta: Cta }) {
           ))}
           <Link
             href="/connexion"
-            className="ml-2 inline-flex h-11 items-center rounded-xl border border-slate-300 px-4 text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+            className="ml-2 inline-flex h-11 items-center rounded-xl border border-line-strong px-4 text-base font-semibold text-ink hover:bg-canvas"
           >
             Connexion
           </Link>
@@ -56,7 +56,7 @@ export default function EnTete({ cta }: { cta: Cta }) {
           aria-expanded={ouvert}
           aria-controls="menu-mobile"
           aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong md:hidden"
         >
           <svg
             aria-hidden="true"
@@ -77,7 +77,7 @@ export default function EnTete({ cta }: { cta: Cta }) {
         <nav
           id="menu-mobile"
           aria-label="Menu"
-          className="border-t border-slate-200 bg-white px-4 pb-4 md:hidden"
+          className="border-t border-line bg-surface px-4 pb-4 md:hidden"
         >
           <ul className="space-y-1 pt-2">
             {NAV_LIENS.map((lien) => (
@@ -85,7 +85,7 @@ export default function EnTete({ cta }: { cta: Cta }) {
                 <a
                   href={lien.href}
                   onClick={() => setOuvert(false)}
-                  className="flex min-h-12 items-center rounded-lg px-3 text-lg font-semibold text-[#0f1f3d] hover:bg-slate-100"
+                  className="flex min-h-12 items-center rounded-lg px-3 text-lg font-semibold text-ink hover:bg-subtle"
                 >
                   {lien.libelle}
                 </a>
@@ -94,7 +94,7 @@ export default function EnTete({ cta }: { cta: Cta }) {
             <li>
               <Link
                 href="/connexion"
-                className="flex min-h-12 items-center rounded-lg px-3 text-lg font-semibold text-[#0f1f3d] hover:bg-slate-100"
+                className="flex min-h-12 items-center rounded-lg px-3 text-lg font-semibold text-ink hover:bg-subtle"
               >
                 Connexion
               </Link>

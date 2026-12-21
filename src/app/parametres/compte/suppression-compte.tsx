@@ -13,7 +13,7 @@ export default function SuppressionCompte() {
       {etat.message && (
         <p
           role="alert"
-          className="rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+          className="rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
         >
           {etat.message}
         </p>
@@ -21,7 +21,7 @@ export default function SuppressionCompte() {
       <div>
         <label
           htmlFor="confirmation"
-          className="mb-1 block text-sm font-semibold text-[#0f1f3d]"
+          className="mb-1 block text-sm font-semibold text-ink"
         >
           Pour confirmer, tapez le mot SUPPRIMER
         </label>
@@ -31,13 +31,13 @@ export default function SuppressionCompte() {
           type="text"
           autoComplete="off"
           autoCapitalize="characters"
-          className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-[#0f1f3d] focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
+          className="h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-base text-ink focus:border-danger-solid focus:outline-none focus:ring-2 focus:ring-danger-solid/30"
         />
       </div>
       <button
         type="submit"
         disabled={enCours}
-        className="h-12 w-full rounded-xl bg-red-600 text-base font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+        className="h-12 w-full rounded-xl bg-danger-solid text-base font-semibold text-white hover:bg-danger-solid-hover disabled:opacity-60"
       >
         {enCours ? "Suppression..." : "Supprimer définitivement mon compte"}
       </button>

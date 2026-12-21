@@ -40,12 +40,12 @@ export default function BoutonPayee({
             setErreur("");
             setConfirmation(true);
           }}
-          className="h-12 w-full rounded-xl border border-emerald-600 text-base font-semibold text-emerald-700 hover:bg-emerald-50"
+          className="h-12 w-full rounded-xl border border-brand text-base font-semibold text-brand-text hover:bg-brand-soft"
         >
           Déjà payée
         </button>
         {erreur && (
-          <p role="alert" className="mt-2 text-sm text-red-700">
+          <p role="alert" className="mt-2 text-sm text-danger">
             {erreur}
           </p>
         )}
@@ -54,8 +54,8 @@ export default function BoutonPayee({
   }
 
   return (
-    <div ref={racine} className="mt-3 rounded-xl bg-emerald-50 p-3">
-      <p className="text-base text-[#0f1f3d]">
+    <div ref={racine} className="mt-3 rounded-xl bg-brand-soft p-3">
+      <p className="text-base text-ink">
         Confirmer que {description} est payée ? Elle disparaîtra de la liste et
         plus aucun rappel ne sera envoyé pour elle.
       </p>
@@ -64,7 +64,7 @@ export default function BoutonPayee({
           type="button"
           onClick={() => setConfirmation(false)}
           disabled={enCours}
-          className="h-12 rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] disabled:opacity-60"
+          className="h-12 rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink disabled:opacity-60"
         >
           Annuler
         </button>
@@ -72,7 +72,7 @@ export default function BoutonPayee({
           type="button"
           onClick={confirmer}
           disabled={enCours}
-          className="h-12 rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="h-12 rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover disabled:opacity-60"
         >
           {enCours ? "Enregistrement..." : "Oui, payée"}
         </button>

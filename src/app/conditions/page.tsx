@@ -104,7 +104,7 @@ export default function Conditions() {
           <li>mettre en œuvre des mesures de sécurité appropriées ;</li>
           <li>
             ne recourir qu’aux prestataires listés dans la{" "}
-            <Link href="/confidentialite" className="font-semibold text-emerald-700 underline">
+            <Link href="/confidentialite" className="font-semibold text-brand-text underline">
               politique de confidentialité
             </Link>
             , et vous informer de tout changement ;
@@ -163,11 +163,11 @@ export default function Conditions() {
         </p>
         <p>
           Voir aussi les{" "}
-          <Link href="/mentions-legales" className="font-semibold text-emerald-700 underline">
+          <Link href="/mentions-legales" className="font-semibold text-brand-text underline">
             mentions légales
           </Link>{" "}
           et la{" "}
-          <Link href="/confidentialite" className="font-semibold text-emerald-700 underline">
+          <Link href="/confidentialite" className="font-semibold text-brand-text underline">
             politique de confidentialité
           </Link>
           .

@@ -33,7 +33,7 @@ export default function BoutonEnvoi({
         {resultat && !resultat.ok && (
           <p
             role="alert"
-            className="mb-3 rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+            className="mb-3 rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
           >
             {resultat.message}
           </p>
@@ -41,7 +41,7 @@ export default function BoutonEnvoi({
         {resultat && resultat.ok && (
           <p
             role="status"
-            className="mb-3 rounded-xl bg-emerald-50 px-4 py-3 text-base text-emerald-800"
+            className="mb-3 rounded-xl bg-brand-soft px-4 py-3 text-base text-brand-text"
           >
             {resultat.message}
           </p>
@@ -52,7 +52,7 @@ export default function BoutonEnvoi({
             setResultat(null);
             setConfirmation(true);
           }}
-          className="h-12 w-full rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700"
+          className="h-12 w-full rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover"
         >
           Envoyer la relance
         </button>
@@ -61,11 +61,11 @@ export default function BoutonEnvoi({
   }
 
   return (
-    <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-      <p className="text-base font-semibold text-[#0f1f3d]">
+    <div className="rounded-2xl border border-brand-line bg-brand-soft p-5">
+      <p className="text-base font-semibold text-ink">
         Confirmer l&apos;envoi de cette relance ?
       </p>
-      <p className="mt-2 text-base text-slate-700">
+      <p className="mt-2 text-base text-body">
         {modeTest
           ? `Mode test : le message sera envoyé à votre adresse de test, pas à ${destinataire}. Le client ne recevra rien.`
           : `Le message sera envoyé à ${destinataire}. Cette action ne peut pas être annulée.`}
@@ -75,7 +75,7 @@ export default function BoutonEnvoi({
           type="button"
           onClick={() => setConfirmation(false)}
           disabled={enCours}
-          className="h-12 rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] disabled:opacity-60"
+          className="h-12 rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink disabled:opacity-60"
         >
           Annuler
         </button>
@@ -83,7 +83,7 @@ export default function BoutonEnvoi({
           type="button"
           onClick={envoyer}
           disabled={enCours}
-          className="h-12 rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="h-12 rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover disabled:opacity-60"
         >
           {enCours ? "Envoi en cours..." : "Oui, envoyer"}
         </button>

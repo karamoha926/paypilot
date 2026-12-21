@@ -6,10 +6,11 @@ import Squelette from "@/app/squelette";
 import { createClient } from "@/lib/supabase/server";
 import { formaterQuand } from "@/lib/invoices/historique";
 import SuppressionCompte from "./suppression-compte";
+import ChoixTheme from "@/app/theme/choix-theme";
 
-const CARTE = "rounded-2xl bg-white p-5 shadow-sm";
+const CARTE = "rounded-2xl bg-surface p-5 shadow-sm";
 const BOUTON_SECONDAIRE =
-  "flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50";
+  "flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas";
 
 async function Contenu() {
   // Cette page dépend de l'utilisateur connecté : calculée à chaque visite.
@@ -37,21 +38,21 @@ async function Contenu() {
   return (
     <div className="space-y-5">
       <div className={CARTE}>
-        <h1 className="text-2xl font-bold text-[#0f1f3d]">Mon compte</h1>
+        <h1 className="text-2xl font-bold text-ink">Mon compte</h1>
         <dl className="mt-4 space-y-3 text-base">
           <div>
-            <dt className="text-sm text-slate-500">Adresse email</dt>
-            <dd className="font-semibold text-[#0f1f3d]">{auth.user.email}</dd>
+            <dt className="text-sm text-faint">Adresse email</dt>
+            <dd className="font-semibold text-ink">{auth.user.email}</dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-500">Entreprise</dt>
-            <dd className="font-semibold text-[#0f1f3d]">
+            <dt className="text-sm text-faint">Entreprise</dt>
+            <dd className="font-semibold text-ink">
               {entreprise?.name ?? "—"}
             </dd>
           </div>
           <div>
-            <dt className="text-sm text-slate-500">Conditions d’utilisation</dt>
-            <dd className="text-slate-700">
+            <dt className="text-sm text-faint">Conditions d’utilisation</dt>
+            <dd className="text-body">
               {acceptation
                 ? `Acceptées le ${acceptation} (version du ${entreprise?.terms_version ?? "?"})`
                 : "Aucune acceptation enregistrée pour ce compte."}
@@ -66,8 +67,19 @@ async function Contenu() {
       </div>
 
       <section className={CARTE}>
-        <h2 className="text-xl font-bold text-[#0f1f3d]">Mes données</h2>
-        <p className="mt-2 text-base text-slate-600">
+        <h2 className="text-xl font-bold text-ink">Apparence</h2>
+        <p className="mt-2 text-base text-muted">
+          Choisissez le thème de l’application. « Automatique » suit le réglage de
+          votre appareil.
+        </p>
+        <div className="mt-4">
+          <ChoixTheme />
+        </div>
+      </section>
+
+      <section className={CARTE}>
+        <h2 className="text-xl font-bold text-ink">Mes données</h2>
+        <p className="mt-2 text-base text-muted">
           Téléchargez une copie de vos données dans un fichier lisible : votre
           entreprise, vos clients et fournisseurs, vos factures, vos relances,
           vos messages personnalisés et l’historique des vérifications. Les
@@ -79,31 +91,31 @@ async function Contenu() {
       </section>
 
       <section className={CARTE}>
-        <h2 className="text-xl font-bold text-[#0f1f3d]">
+        <h2 className="text-xl font-bold text-ink">
           Informations légales
         </h2>
         <ul className="mt-3 space-y-1 text-base">
           <li>
-            <Link href="/conditions" className="font-semibold text-emerald-700 underline">
+            <Link href="/conditions" className="font-semibold text-brand-text underline">
               Conditions d’utilisation
             </Link>
           </li>
           <li>
-            <Link href="/confidentialite" className="font-semibold text-emerald-700 underline">
+            <Link href="/confidentialite" className="font-semibold text-brand-text underline">
               Politique de confidentialité
             </Link>
           </li>
           <li>
-            <Link href="/mentions-legales" className="font-semibold text-emerald-700 underline">
+            <Link href="/mentions-legales" className="font-semibold text-brand-text underline">
               Mentions légales
             </Link>
           </li>
         </ul>
       </section>
 
-      <section className="rounded-2xl border border-red-200 bg-red-50 p-5">
-        <h2 className="text-xl font-bold text-red-700">Supprimer mon compte</h2>
-        <p className="mt-2 text-base text-slate-700">
+      <section className="rounded-2xl border border-danger-line bg-danger-soft p-5">
+        <h2 className="text-xl font-bold text-danger">Supprimer mon compte</h2>
+        <p className="mt-2 text-base text-body">
           Cette action efface <strong>définitivement</strong> votre compte, vos
           factures, vos clients et fournisseurs, vos relances et vos réglages.
           Elle ne peut pas être annulée : pensez à télécharger vos données
@@ -124,7 +136,7 @@ async function Contenu() {
 
 export default function PageCompte() {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8">
+    <main className="min-h-screen bg-canvas px-4 py-8">
       <div className="mx-auto w-full max-w-xl">
         <Suspense fallback={<Squelette />}>
           <Contenu />

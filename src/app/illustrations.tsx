@@ -46,8 +46,7 @@ export function IllustrationFacture() {
         width="64"
         height="86"
         rx="8"
-        fill="#ffffff"
-        stroke="#cbd5e1"
+        style={{ fill: "var(--surface)", stroke: "var(--line-strong)" }}
         strokeWidth="3"
       />
       <path

@@ -23,14 +23,14 @@ type LigneExecution = {
   finished_at: string | null;
 };
 
-const CARTE = "rounded-2xl bg-white p-5 shadow-sm";
+const CARTE = "rounded-2xl bg-surface p-5 shadow-sm";
 const BOUTON_SECONDAIRE =
-  "flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50";
+  "flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas";
 
 const COULEURS_TON = {
-  ok: "text-emerald-700",
-  alerte: "text-red-700",
-  attente: "text-amber-700",
+  ok: "text-brand-text",
+  alerte: "text-danger",
+  attente: "text-warning",
 } as const;
 
 async function Contenu() {
@@ -83,21 +83,21 @@ async function Contenu() {
   return (
     <div className="space-y-5">
       <div className={CARTE}>
-        <h1 className="text-2xl font-bold text-[#0f1f3d]">
+        <h1 className="text-2xl font-bold text-ink">
           Que fait Paypilot chaque matin ?
         </h1>
-        <p className="mt-2 text-base text-slate-600">
+        <p className="mt-2 text-base text-muted">
           Chaque matin, entre 7 h et 9 h (heure de Paris), Paypilot passe en
           revue vos factures non payées et prépare ce qui doit l’être.{" "}
-          <strong className="text-[#0f1f3d]">
+          <strong className="text-ink">
             Il n’envoie jamais un message à vos clients sans votre confirmation.
           </strong>
         </p>
       </div>
 
       {modeTest && (
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
-          <p className="text-base text-[#0f1f3d]">
+        <div className="rounded-2xl border border-warning-line bg-warning-soft p-5">
+          <p className="text-base text-ink">
             <strong>Mode test activé :</strong> les messages sont envoyés
             uniquement à votre adresse de test. Aucun client ne reçoit rien.
           </p>
@@ -105,8 +105,8 @@ async function Contenu() {
       )}
 
       <section className={CARTE}>
-        <h2 className="text-xl font-bold text-[#0f1f3d]">Étape par étape</h2>
-        <ol className="mt-3 list-decimal space-y-3 pl-5 text-base text-slate-700">
+        <h2 className="text-xl font-bold text-ink">Étape par étape</h2>
+        <ol className="mt-3 list-decimal space-y-3 pl-5 text-base text-body">
           <li>
             Il regarde vos factures non payées, avec la date du jour à Paris.
           </li>
@@ -139,26 +139,26 @@ async function Contenu() {
       </section>
 
       <section className={CARTE}>
-        <h2 className="text-xl font-bold text-[#0f1f3d]">
+        <h2 className="text-xl font-bold text-ink">
           Vos messages de relance
         </h2>
         <ul className="mt-3 space-y-3">
           {paliers.map((p) => (
             <li
               key={p.palier}
-              className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 p-4"
+              className="flex items-start justify-between gap-3 rounded-xl border border-line p-4"
             >
               <div className="min-w-0">
-                <p className="text-base font-semibold text-[#0f1f3d]">
+                <p className="text-base font-semibold text-ink">
                   {p.libelle}
                 </p>
-                <p className="text-sm text-slate-600">{p.declencheur}</p>
+                <p className="text-sm text-muted">{p.declencheur}</p>
               </div>
               <span
                 className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${
                   p.actif
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "bg-slate-100 text-slate-600"
+                    ? "bg-brand-soft text-brand-text"
+                    : "bg-subtle text-muted"
                 }`}
               >
                 {p.actif ? "Activé" : "Désactivé"}
@@ -172,10 +172,10 @@ async function Contenu() {
       </section>
 
       <section className={CARTE}>
-        <h2 className="text-xl font-bold text-[#0f1f3d]">
+        <h2 className="text-xl font-bold text-ink">
           Ce qu’il ne fait jamais
         </h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-base text-slate-700">
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-base text-body">
           <li>Envoyer un message à vos clients sans votre confirmation.</li>
           <li>Calculer des pénalités de retard ou des indemnités.</li>
           <li>Modifier ou supprimer vos factures.</li>
@@ -190,15 +190,15 @@ async function Contenu() {
       </section>
 
       <section className={CARTE}>
-        <h2 className="text-xl font-bold text-[#0f1f3d]">
+        <h2 className="text-xl font-bold text-ink">
           Vos dernières vérifications
         </h2>
         {error ? (
-          <p className="mt-3 text-base text-slate-600">
+          <p className="mt-3 text-base text-muted">
             La liste n’est pas disponible pour le moment.
           </p>
         ) : executions.length === 0 ? (
-          <p className="mt-3 text-base text-slate-600">
+          <p className="mt-3 text-base text-muted">
             Aucune vérification n’a encore eu lieu pour votre compte. La
             première aura lieu lors de la prochaine exécution du matin.
           </p>
@@ -207,22 +207,22 @@ async function Contenu() {
             {executions.map((e, index) => (
               <li
                 key={e.cle}
-                className="rounded-xl border border-slate-200 p-4"
+                className="rounded-xl border border-line p-4"
               >
                 {index === 0 && (
-                  <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-faint">
                     Dernière vérification
                   </p>
                 )}
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-base font-semibold text-[#0f1f3d]">
+                  <p className="text-base font-semibold text-ink">
                     {e.quand}
                   </p>
                   <p className={`text-sm font-semibold ${COULEURS_TON[e.ton]}`}>
                     {e.statut}
                   </p>
                 </div>
-                <ul className="mt-2 space-y-1 text-sm text-slate-700">
+                <ul className="mt-2 space-y-1 text-sm text-body">
                   {e.lignes.map((ligne) => (
                     <li key={ligne}>{ligne}</li>
                   ))}
@@ -234,10 +234,10 @@ async function Contenu() {
       </section>
 
       <section className={CARTE}>
-        <h2 className="text-xl font-bold text-[#0f1f3d]">
+        <h2 className="text-xl font-bold text-ink">
           Et si je ne vois rien ?
         </h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-base text-slate-700">
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-base text-body">
           <li>
             Une facture ni proche de son échéance (moins de 3 jours) ni en
             retard d’au moins 3 jours ne déclenche aucun message.
@@ -263,7 +263,7 @@ async function Contenu() {
 
 export default function PageMatin() {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8">
+    <main className="min-h-screen bg-canvas px-4 py-8">
       <div className="mx-auto w-full max-w-xl">
         <Suspense
           fallback={

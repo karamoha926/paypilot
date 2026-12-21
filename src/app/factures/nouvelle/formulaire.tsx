@@ -13,26 +13,26 @@ const ETAT_INITIAL: EtatFormulaire = {
 };
 
 const BASE =
-  "h-12 w-full rounded-xl border bg-white px-4 text-base text-[#0f1f3d] placeholder:text-slate-400 focus:outline-none focus:ring-2";
+  "h-12 w-full rounded-xl border bg-surface px-4 text-base text-ink placeholder:text-faint focus:outline-none focus:ring-2";
 
 function classeChamp(erreur?: string) {
   return erreur
-    ? `${BASE} border-red-500 focus:border-red-500 focus:ring-red-500/30`
-    : `${BASE} border-slate-300 focus:border-emerald-600 focus:ring-emerald-600/30`;
+    ? `${BASE} border-danger-solid focus:border-danger-solid focus:ring-danger-solid/30`
+    : `${BASE} border-line-strong focus:border-brand focus:ring-brand/30`;
 }
 
 function MessageErreur({ texte }: { texte?: string }) {
   if (!texte) return null;
   return (
-    <p role="alert" className="mt-1 text-sm text-red-700">
+    <p role="alert" className="mt-1 text-sm text-danger">
       {texte}
     </p>
   );
 }
 
-const LABEL = "mb-1 block text-sm font-semibold text-[#0f1f3d]";
+const LABEL = "mb-1 block text-sm font-semibold text-ink";
 const CHOIX =
-  "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-300 px-4 py-2 text-base text-[#0f1f3d] has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50";
+  "flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-line-strong px-4 py-2 text-base text-ink has-[:checked]:border-brand has-[:checked]:bg-brand-soft";
 
 export default function FormulaireFacture() {
   const [etat, action, enCours] = useActionState(creerFacture, ETAT_INITIAL);
@@ -41,16 +41,16 @@ export default function FormulaireFacture() {
   const direction = v.direction === "a_payer" ? "a_payer" : "a_encaisser";
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-[#0f1f3d]">Ajouter une facture</h1>
-      <p className="mt-2 text-base text-slate-600">
+    <div className="mx-auto w-full max-w-md rounded-2xl bg-surface p-6 shadow-sm">
+      <h1 className="text-2xl font-bold text-ink">Ajouter une facture</h1>
+      <p className="mt-2 text-base text-muted">
         Quelques informations suffisent.
       </p>
 
       {etat.ok && (
         <p
           role="status"
-          className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-base text-emerald-800"
+          className="mt-4 rounded-xl bg-brand-soft px-4 py-3 text-base text-brand-text"
         >
           {etat.message} Vous pouvez en ajouter une autre.
         </p>
@@ -58,7 +58,7 @@ export default function FormulaireFacture() {
       {!etat.ok && etat.message && (
         <p
           role="alert"
-          className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+          className="mt-4 rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
         >
           {etat.message}
         </p>
@@ -74,7 +74,7 @@ export default function FormulaireFacture() {
                 name="direction"
                 value="a_encaisser"
                 defaultChecked={direction === "a_encaisser"}
-                className="h-5 w-5 accent-emerald-600"
+                className="h-5 w-5 accent-brand"
               />
               <span>À encaisser : une facture que j’ai envoyée à un client</span>
             </label>
@@ -84,7 +84,7 @@ export default function FormulaireFacture() {
                 name="direction"
                 value="a_payer"
                 defaultChecked={direction === "a_payer"}
-                className="h-5 w-5 accent-emerald-600"
+                className="h-5 w-5 accent-brand"
               />
               <span>À payer : une facture reçue d’un fournisseur</span>
             </label>
@@ -188,7 +188,7 @@ export default function FormulaireFacture() {
         <button
           type="submit"
           disabled={enCours}
-          className="h-12 w-full rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="h-12 w-full rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover disabled:opacity-60"
         >
           {enCours ? "Enregistrement..." : "Enregistrer la facture"}
         </button>
@@ -196,12 +196,12 @@ export default function FormulaireFacture() {
 
       <Link
         href="/factures/import"
-        className="mt-4 flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="mt-4 flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Importer plusieurs factures (fichier CSV)
       </Link>
       <p className="mt-6 text-center text-base">
-        <Link href="/" className="font-semibold text-emerald-700 underline">
+        <Link href="/" className="font-semibold text-brand-text underline">
           Retour à l’accueil
         </Link>
       </p>

@@ -100,7 +100,7 @@ export default function BarreNavigation() {
       <div aria-hidden="true" className="h-[calc(4.25rem_+_env(safe-area-inset-bottom))]" />
       <nav
         aria-label="Navigation principale"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
       >
         <ul className="relative mx-auto grid max-w-xl grid-cols-4">
           {/* Le trait vert glisse jusqu'à l'onglet actif. */}
@@ -109,7 +109,7 @@ export default function BarreNavigation() {
             className="pointer-events-none absolute left-0 top-0 h-[3px] w-1/4 transition-transform duration-300 ease-out motion-reduce:transition-none"
             style={{ transform: `translateX(${position * 100}%)` }}
           >
-            <span className="mx-auto block h-full w-10 rounded-full bg-emerald-600" />
+            <span className="mx-auto block h-full w-10 rounded-full bg-brand" />
           </li>
           {ONGLETS.map((onglet) => (
             <li key={onglet.id}>
@@ -117,7 +117,7 @@ export default function BarreNavigation() {
                 href={onglet.href}
                 aria-current={actif === onglet.id ? "page" : undefined}
                 className={`flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold ${
-                  actif === onglet.id ? "text-emerald-700" : "text-slate-500"
+                  actif === onglet.id ? "text-brand-text" : "text-faint"
                 }`}
               >
                 {onglet.icone}

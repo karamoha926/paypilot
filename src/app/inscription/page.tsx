@@ -92,24 +92,24 @@ export default function InscriptionPage() {
   }
 
   const champ =
-    "h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-[#0f1f3d] placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30";
+    "h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-base text-ink placeholder:text-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30";
 
   if (emailEnvoye) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8">
-        <div className="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-sm">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-700">
+      <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-8">
+        <div className="w-full max-w-md rounded-2xl bg-surface p-6 text-center shadow-sm">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-2xl text-brand-text">
             ✓
           </div>
-          <h1 className="text-2xl font-bold text-[#0f1f3d]">
+          <h1 className="text-2xl font-bold text-ink">
             Vérifiez votre boîte mail
           </h1>
-          <p className="mt-3 text-base text-slate-600">
+          <p className="mt-3 text-base text-muted">
             Nous avons envoyé un lien de confirmation à{" "}
-            <strong className="text-[#0f1f3d]">{email.trim()}</strong>. Cliquez
+            <strong className="text-ink">{email.trim()}</strong>. Cliquez
             dessus pour activer votre compte.
           </p>
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-faint">
             Rien reçu ? Regardez dans vos courriers indésirables.
           </p>
         </div>
@@ -118,11 +118,11 @@ export default function InscriptionPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-sm">
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-8">
+      <div className="w-full max-w-md rounded-2xl bg-surface p-6 shadow-sm">
         <Logo className="mb-5" />
-        <h1 className="text-2xl font-bold text-[#0f1f3d]">Créer mon compte</h1>
-        <p className="mt-2 text-base text-slate-600">
+        <h1 className="text-2xl font-bold text-ink">Créer mon compte</h1>
+        <p className="mt-2 text-base text-muted">
           Gratuit pendant la phase de test. Moins d&apos;une minute.
         </p>
 
@@ -130,7 +130,7 @@ export default function InscriptionPage() {
           <div>
             <label
               htmlFor="entreprise"
-              className="mb-1 block text-sm font-semibold text-[#0f1f3d]"
+              className="mb-1 block text-sm font-semibold text-ink"
             >
               Nom de votre entreprise
             </label>
@@ -149,7 +149,7 @@ export default function InscriptionPage() {
           <div>
             <label
               htmlFor="email"
-              className="mb-1 block text-sm font-semibold text-[#0f1f3d]"
+              className="mb-1 block text-sm font-semibold text-ink"
             >
               Votre adresse email
             </label>
@@ -168,7 +168,7 @@ export default function InscriptionPage() {
           <div>
             <label
               htmlFor="motdepasse"
-              className="mb-1 block text-sm font-semibold text-[#0f1f3d]"
+              className="mb-1 block text-sm font-semibold text-ink"
             >
               Mot de passe (8 caractères minimum)
             </label>
@@ -183,19 +183,19 @@ export default function InscriptionPage() {
             />
           </div>
 
-          <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border border-slate-300 px-4 py-3 text-base text-[#0f1f3d] has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50">
+          <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border border-line-strong px-4 py-3 text-base text-ink has-[:checked]:border-brand has-[:checked]:bg-brand-soft">
             <input
               type="checkbox"
               checked={accepte}
               onChange={(e) => setAccepte(e.target.checked)}
-              className="mt-1 h-5 w-5 shrink-0 accent-emerald-600"
+              className="mt-1 h-5 w-5 shrink-0 accent-brand"
             />
             <span>
               J’ai lu et j’accepte les{" "}
               <Link
                 href="/conditions"
                 target="_blank"
-                className="font-semibold text-emerald-700 underline"
+                className="font-semibold text-brand-text underline"
               >
                 conditions d’utilisation
               </Link>{" "}
@@ -203,7 +203,7 @@ export default function InscriptionPage() {
               <Link
                 href="/confidentialite"
                 target="_blank"
-                className="font-semibold text-emerald-700 underline"
+                className="font-semibold text-brand-text underline"
               >
                 politique de confidentialité
               </Link>
@@ -214,7 +214,7 @@ export default function InscriptionPage() {
           {erreur && (
             <p
               role="alert"
-              className="rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+              className="rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
             >
               {erreur}
             </p>
@@ -223,17 +223,17 @@ export default function InscriptionPage() {
           <button
             type="submit"
             disabled={chargement}
-            className="h-12 w-full rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+            className="h-12 w-full rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover disabled:opacity-60"
           >
             {chargement ? "Création en cours..." : "Créer mon compte"}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-base text-slate-600">
+        <p className="mt-6 text-center text-base text-muted">
           Déjà un compte ?{" "}
           <Link
             href="/connexion"
-            className="font-semibold text-emerald-700 underline"
+            className="font-semibold text-brand-text underline"
           >
             Se connecter
           </Link>

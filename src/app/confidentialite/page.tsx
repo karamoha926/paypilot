@@ -24,7 +24,7 @@ export default function Confidentialite() {
           traite pour votre compte, selon vos instructions, en tant que
           sous-traitant, et ne les utilise pas pour son propre compte. Les
           engagements correspondants figurent à l’article 7 des{" "}
-          <Link href="/conditions" className="font-semibold text-emerald-700 underline">
+          <Link href="/conditions" className="font-semibold text-brand-text underline">
             conditions d’utilisation
           </Link>
           .
@@ -85,8 +85,8 @@ export default function Confidentialite() {
         </p>
         <ul className="space-y-3">
           {PRESTATAIRES.map((p) => (
-            <li key={p.cle} className="rounded-xl border border-slate-200 p-4">
-              <p className="font-semibold text-[#0f1f3d]">{p.nom}</p>
+            <li key={p.cle} className="rounded-xl border border-line p-4">
+              <p className="font-semibold text-ink">{p.nom}</p>
               <p className="text-sm">{p.role}</p>
               <p className="text-sm">
                 Lieu de traitement : <Valeur texte={p.localisation} />

@@ -40,9 +40,9 @@ type LigneRelance = {
 };
 type Params = Promise<{ facture?: string; erreur?: string }>;
 
-const CARTE = "rounded-2xl bg-white p-5 shadow-sm";
+const CARTE = "rounded-2xl bg-surface p-5 shadow-sm";
 const BOUTON_SECONDAIRE =
-  "flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50";
+  "flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas";
 
 const LIBELLES_STATUT: Record<string, string> = {
   a_valider: "À valider",
@@ -61,9 +61,9 @@ const quand = (iso: string) => formatHorodatage.format(new Date(iso));
 
 function Message({ titre, texte }: { titre: string; texte: string }) {
   return (
-    <div className="rounded-2xl bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-[#0f1f3d]">{titre}</h1>
-      <p className="mt-3 text-base text-slate-600">{texte}</p>
+    <div className="rounded-2xl bg-surface p-6 shadow-sm">
+      <h1 className="text-2xl font-bold text-ink">{titre}</h1>
+      <p className="mt-3 text-base text-muted">{texte}</p>
       <Link href="/factures" className={`${BOUTON_SECONDAIRE} mt-6`}>
         Retour à mes factures
       </Link>
@@ -194,34 +194,34 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
   return (
     <div className="space-y-5">
       <div className={CARTE}>
-        <h1 className="text-2xl font-bold text-[#0f1f3d]">
+        <h1 className="text-2xl font-bold text-ink">
           Aperçu de la relance
         </h1>
-        <p className="mt-2 text-base text-slate-600">
+        <p className="mt-2 text-base text-muted">
           Facture {ligne.number} · {formatCents(ligne.amount_cents)} ·{" "}
           {libelleEcheance(timing)}
         </p>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-faint">
           Type de message : {LIBELLES_PALIERS[palier]}
         </p>
       </div>
 
       <div className={CARTE}>
-        <h2 className="text-lg font-bold text-[#0f1f3d]">Destinataire</h2>
+        <h2 className="text-lg font-bold text-ink">Destinataire</h2>
         {destinataire ? (
-          <p className="mt-2 text-base text-[#0f1f3d]">
+          <p className="mt-2 text-base text-ink">
             {contact?.name} : <strong>{destinataire}</strong>
           </p>
         ) : (
           <form action={enregistrerEmailClient} className="mt-3 space-y-3">
-            <p className="text-base text-slate-600">
+            <p className="text-base text-muted">
               Nous n&apos;avons pas encore l&apos;adresse email de{" "}
               {contact?.name ?? "ce client"}.
             </p>
             <input type="hidden" name="facture" value={ligne.id} />
             <label
               htmlFor="email"
-              className="block text-sm font-semibold text-[#0f1f3d]"
+              className="block text-sm font-semibold text-ink"
             >
               Son adresse email
             </label>
@@ -232,16 +232,16 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
               required
               autoComplete="off"
               placeholder="compta@dupont.fr"
-              className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-[#0f1f3d] placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30"
+              className="h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-base text-ink placeholder:text-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
             />
             {messageErreur && (
-              <p role="alert" className="text-sm text-red-700">
+              <p role="alert" className="text-sm text-danger">
                 {messageErreur}
               </p>
             )}
             <button
               type="submit"
-              className="h-12 w-full rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700"
+              className="h-12 w-full rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover"
             >
               Enregistrer l&apos;adresse
             </button>
@@ -250,17 +250,17 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
       </div>
 
       <div className={CARTE}>
-        <h2 className="text-lg font-bold text-[#0f1f3d]">Message</h2>
-        <p className="mt-3 text-sm text-slate-500">Objet</p>
-        <p className="text-base font-semibold text-[#0f1f3d]">{email.subject}</p>
-        <div className="mt-4 whitespace-pre-wrap rounded-xl bg-slate-50 p-4 text-base text-[#0f1f3d]">
+        <h2 className="text-lg font-bold text-ink">Message</h2>
+        <p className="mt-3 text-sm text-faint">Objet</p>
+        <p className="text-base font-semibold text-ink">{email.subject}</p>
+        <div className="mt-4 whitespace-pre-wrap rounded-xl bg-canvas p-4 text-base text-ink">
           {email.text}
         </div>
       </div>
 
       {modeTest && (
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
-          <p className="text-base text-[#0f1f3d]">
+        <div className="rounded-2xl border border-warning-line bg-warning-soft p-5">
+          <p className="text-base text-ink">
             <strong>Mode test activé :</strong> la relance sera envoyée
             uniquement à votre adresse de test. Le client ne recevra rien.
           </p>
@@ -268,9 +268,9 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
       )}
 
       {courant?.status === "envoyee" ? (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-          <p className="text-lg font-bold text-emerald-800">✓ Relance envoyée</p>
-          <p className="mt-1 text-base text-[#0f1f3d]">
+        <div className="rounded-2xl border border-brand-line bg-brand-soft p-5">
+          <p className="text-lg font-bold text-brand-text">✓ Relance envoyée</p>
+          <p className="mt-1 text-base text-ink">
             {courant.sent_at ? quand(courant.sent_at) : ""}
             {courant.is_test
               ? " (envoi de test : le client n'a rien reçu)"
@@ -278,8 +278,8 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
           </p>
         </div>
       ) : courant?.status === "envoi_en_cours" ? (
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
-          <p className="text-base text-[#0f1f3d]">
+        <div className="rounded-2xl border border-warning-line bg-warning-soft p-5">
+          <p className="text-base text-ink">
             Un envoi est en cours ou a été interrompu. Ne renvoyez pas ce
             message sans vérifier l&apos;historique ci-dessous.
           </p>
@@ -291,7 +291,7 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
           modeTest={modeTest}
         />
       ) : (
-        <p className="text-base text-slate-600">
+        <p className="text-base text-muted">
           Enregistrez d&apos;abord l&apos;adresse email du client pour pouvoir
           envoyer la relance.
         </p>
@@ -299,28 +299,28 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
 
       {historique.length > 0 && (
         <div className={CARTE}>
-          <h2 className="text-lg font-bold text-[#0f1f3d]">
+          <h2 className="text-lg font-bold text-ink">
             Historique des relances
           </h2>
           <ul className="mt-3 space-y-3">
             {historique.map((r) => (
               <li
                 key={`${r.step}-${r.created_at}`}
-                className="rounded-xl border border-slate-200 p-3"
+                className="rounded-xl border border-line p-3"
               >
-                <p className="text-base font-semibold text-[#0f1f3d]">
+                <p className="text-base font-semibold text-ink">
                   {LIBELLES_PALIERS[r.step as PalierClient] ?? r.step}
                 </p>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-muted">
                   {LIBELLES_STATUT[r.status] ?? r.status} ·{" "}
                   {quand(r.sent_at ?? r.created_at)}
                   {r.is_test ? " · Test" : ""}
                 </p>
                 {r.to_email && (
-                  <p className="text-sm text-slate-500">Pour : {r.to_email}</p>
+                  <p className="text-sm text-faint">Pour : {r.to_email}</p>
                 )}
                 {r.status === "echec" && r.error_message && (
-                  <p className="mt-1 text-sm text-red-700">{r.error_message}</p>
+                  <p className="mt-1 text-sm text-danger">{r.error_message}</p>
                 )}
               </li>
             ))}
@@ -341,7 +341,7 @@ export default function PageRelance({
   searchParams: Params;
 }) {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8">
+    <main className="min-h-screen bg-canvas px-4 py-8">
       <div className="mx-auto w-full max-w-xl">
         <Suspense
           fallback={

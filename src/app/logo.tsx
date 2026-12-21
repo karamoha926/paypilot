@@ -32,9 +32,9 @@ export default function Logo({
           €
         </text>
       </svg>
-      <span className="text-2xl font-extrabold tracking-tight text-[#0f1f3d]">
+      <span className="text-2xl font-extrabold tracking-tight text-ink">
         {NOM_PARTIES[0]}
-        <span className="text-emerald-600">{NOM_PARTIES[1]}</span>
+        <span className="text-brand-text">{NOM_PARTIES[1]}</span>
       </span>
     </div>
   );

@@ -12,24 +12,24 @@ const ETAT_INITIAL: EtatModification = {
 };
 
 const BASE =
-  "h-12 w-full rounded-xl border bg-white px-4 text-base text-[#0f1f3d] placeholder:text-slate-400 focus:outline-none focus:ring-2";
+  "h-12 w-full rounded-xl border bg-surface px-4 text-base text-ink placeholder:text-faint focus:outline-none focus:ring-2";
 
 function classeChamp(erreur?: string) {
   return erreur
-    ? `${BASE} border-red-500 focus:border-red-500 focus:ring-red-500/30`
-    : `${BASE} border-slate-300 focus:border-emerald-600 focus:ring-emerald-600/30`;
+    ? `${BASE} border-danger-solid focus:border-danger-solid focus:ring-danger-solid/30`
+    : `${BASE} border-line-strong focus:border-brand focus:ring-brand/30`;
 }
 
 function MessageErreur({ texte }: { texte?: string }) {
   if (!texte) return null;
   return (
-    <p role="alert" className="mt-1 text-sm text-red-700">
+    <p role="alert" className="mt-1 text-sm text-danger">
       {texte}
     </p>
   );
 }
 
-const LABEL = "mb-1 block text-sm font-semibold text-[#0f1f3d]";
+const LABEL = "mb-1 block text-sm font-semibold text-ink";
 
 export default function FormulaireModification({
   invoiceId,
@@ -46,14 +46,14 @@ export default function FormulaireModification({
   const e = etat.errors;
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-[#0f1f3d]">Modifier la facture</h1>
-      <p className="mt-2 text-base text-slate-600">Type : {typeLibelle}</p>
+    <div className="mx-auto w-full max-w-md rounded-2xl bg-surface p-6 shadow-sm">
+      <h1 className="text-2xl font-bold text-ink">Modifier la facture</h1>
+      <p className="mt-2 text-base text-muted">Type : {typeLibelle}</p>
 
       {etat.message && (
         <p
           role="alert"
-          className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+          className="mt-4 rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
         >
           {etat.message}
         </p>
@@ -74,7 +74,7 @@ export default function FormulaireModification({
             defaultValue={v.contactName ?? ""}
             className={classeChamp(e.contactName)}
           />
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-faint">
             Si vous changez ce nom, la facture est rattachée au client portant
             ce nouveau nom. Ses autres factures ne bougent pas.
           </p>
@@ -158,7 +158,7 @@ export default function FormulaireModification({
         <button
           type="submit"
           disabled={enCours}
-          className="h-12 w-full rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="h-12 w-full rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover disabled:opacity-60"
         >
           {enCours ? "Enregistrement..." : "Enregistrer les modifications"}
         </button>
@@ -166,7 +166,7 @@ export default function FormulaireModification({
 
       <Link
         href="/factures"
-        className="mt-4 flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50"
+        className="mt-4 flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas"
       >
         Annuler
       </Link>

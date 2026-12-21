@@ -49,14 +49,14 @@ export default function ConnexionPage() {
   }
 
   const champ =
-    "h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-base text-[#0f1f3d] placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30";
+    "h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-base text-ink placeholder:text-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-8">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-sm">
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-8">
+      <div className="w-full max-w-md rounded-2xl bg-surface p-6 shadow-sm">
         <Logo className="mb-5" />
-        <h1 className="text-2xl font-bold text-[#0f1f3d]">Me connecter</h1>
-        <p className="mt-2 text-base text-slate-600">
+        <h1 className="text-2xl font-bold text-ink">Me connecter</h1>
+        <p className="mt-2 text-base text-muted">
           Retrouvez vos factures et vos relances.
         </p>
 
@@ -64,7 +64,7 @@ export default function ConnexionPage() {
           <div>
             <label
               htmlFor="email"
-              className="mb-1 block text-sm font-semibold text-[#0f1f3d]"
+              className="mb-1 block text-sm font-semibold text-ink"
             >
               Votre adresse email
             </label>
@@ -83,7 +83,7 @@ export default function ConnexionPage() {
           <div>
             <label
               htmlFor="motdepasse"
-              className="mb-1 block text-sm font-semibold text-[#0f1f3d]"
+              className="mb-1 block text-sm font-semibold text-ink"
             >
               Mot de passe
             </label>
@@ -101,7 +101,7 @@ export default function ConnexionPage() {
           {erreur && (
             <p
               role="alert"
-              className="rounded-xl bg-red-50 px-4 py-3 text-base text-red-700"
+              className="rounded-xl bg-danger-soft px-4 py-3 text-base text-danger"
             >
               {erreur}
             </p>
@@ -110,17 +110,17 @@ export default function ConnexionPage() {
           <button
             type="submit"
             disabled={chargement}
-            className="h-12 w-full rounded-xl bg-emerald-600 text-base font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+            className="h-12 w-full rounded-xl bg-brand text-base font-semibold text-white hover:bg-brand-hover disabled:opacity-60"
           >
             {chargement ? "Connexion en cours..." : "Me connecter"}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-base text-slate-600">
+        <p className="mt-6 text-center text-base text-muted">
           Pas encore de compte ?{" "}
           <Link
             href="/inscription"
-            className="font-semibold text-emerald-700 underline"
+            className="font-semibold text-brand-text underline"
           >
             Créer mon compte
           </Link>

@@ -38,16 +38,16 @@ type LigneRelance = {
 };
 type Params = Promise<{ facture?: string }>;
 
-const CARTE = "rounded-2xl bg-white p-5 shadow-sm";
+const CARTE = "rounded-2xl bg-surface p-5 shadow-sm";
 const BOUTON_SECONDAIRE =
-  "flex h-12 w-full items-center justify-center rounded-xl border border-slate-300 bg-white text-base font-semibold text-[#0f1f3d] hover:bg-slate-50";
+  "flex h-12 w-full items-center justify-center rounded-xl border border-line-strong bg-surface text-base font-semibold text-ink hover:bg-canvas";
 
 const COULEURS_POINTS: Record<TypeEvenement, string> = {
   creation: "bg-slate-400",
   echeance: "bg-slate-600",
-  paiement: "bg-emerald-600",
-  envoyee: "bg-emerald-600",
-  echec: "bg-red-600",
+  paiement: "bg-brand",
+  envoyee: "bg-brand",
+  echec: "bg-danger-solid",
   attente: "bg-amber-500",
   annulee: "bg-slate-400",
   en_cours: "bg-amber-500",
@@ -56,9 +56,9 @@ const COULEURS_POINTS: Record<TypeEvenement, string> = {
 
 function Message({ titre, texte }: { titre: string; texte: string }) {
   return (
-    <div className="rounded-2xl bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-[#0f1f3d]">{titre}</h1>
-      <p className="mt-3 text-base text-slate-600">{texte}</p>
+    <div className="rounded-2xl bg-surface p-6 shadow-sm">
+      <h1 className="text-2xl font-bold text-ink">{titre}</h1>
+      <p className="mt-3 text-base text-muted">{texte}</p>
       <Link href="/factures" className={`${BOUTON_SECONDAIRE} mt-6`}>
         Retour à mes factures
       </Link>
@@ -150,29 +150,29 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
   return (
     <div className="space-y-5">
       <div className={CARTE}>
-        <h1 className="text-2xl font-bold text-[#0f1f3d]">
+        <h1 className="text-2xl font-bold text-ink">
           Historique de la facture
         </h1>
         <div className="mt-3 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-lg font-semibold text-[#0f1f3d]">
+            <p className="truncate text-lg font-semibold text-ink">
               {contact?.name ?? "Contact inconnu"}
             </p>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-muted">
               Facture {ligne.number} ·{" "}
               {ligne.direction === "a_encaisser"
                 ? "À encaisser"
                 : "À payer à un fournisseur"}
             </p>
           </div>
-          <p className="shrink-0 text-lg font-bold text-[#0f1f3d]">
+          <p className="shrink-0 text-lg font-bold text-ink">
             {formatCents(ligne.amount_cents)}
           </p>
         </div>
-        <p className="mt-3 text-sm text-slate-600">
+        <p className="mt-3 text-sm text-muted">
           Échéance : {formatDateFr(ligne.due_date)} ·{" "}
           <span
-            className={payee ? "font-semibold text-emerald-700" : "font-semibold"}
+            className={payee ? "font-semibold text-brand-text" : "font-semibold"}
           >
             {payee ? "Payée" : "À payer"}
           </span>
@@ -180,20 +180,20 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
       </div>
 
       <section className={CARTE}>
-        <h2 className="text-lg font-bold text-[#0f1f3d]">Chronologie</h2>
-        <ol className="ml-2 mt-4 border-l-2 border-slate-200">
+        <h2 className="text-lg font-bold text-ink">Chronologie</h2>
+        <ol className="ml-2 mt-4 border-l-2 border-line">
           {evenements.map((e) => (
             <li key={e.cle} className="relative pb-5 pl-5 last:pb-0">
               <span
                 aria-hidden="true"
                 className={`absolute -left-[7px] top-1.5 h-3 w-3 rounded-full ${COULEURS_POINTS[e.type]}`}
               />
-              <p className="text-sm text-slate-500">{formaterQuand(e)}</p>
-              <p className="text-base font-semibold text-[#0f1f3d]">{e.titre}</p>
+              <p className="text-sm text-faint">{formaterQuand(e)}</p>
+              <p className="text-base font-semibold text-ink">{e.titre}</p>
               {e.detail && (
                 <p
                   className={`text-sm ${
-                    e.type === "echec" ? "text-red-700" : "text-slate-600"
+                    e.type === "echec" ? "text-danger" : "text-muted"
                   }`}
                 >
                   {e.detail}
@@ -202,7 +202,7 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-sm text-slate-500">
+        <p className="mt-4 text-sm text-faint">
           Cette chronologie montre l’ajout de la facture, ses messages et son
           paiement. Les modifications de montant ou de date n’y figurent pas.
         </p>
@@ -236,7 +236,7 @@ async function Contenu({ searchParams }: { searchParams: Params }) {
 
 export default function PageHistorique({ searchParams }: { searchParams: Params }) {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8">
+    <main className="min-h-screen bg-canvas px-4 py-8">
       <div className="mx-auto w-full max-w-xl">
         <Suspense
           fallback={
