@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import ServiceWorker from "./service-worker";
-import BarreNavigation from "./barre-navigation";
+import NavigationServeur from "./navigation/navigation-serveur";
 import PiedDePage from "./pied-de-page";
 import { DESCRIPTION, NOM_PRODUIT } from "@/lib/marque";
 import { construireScriptTheme } from "@/lib/theme";
@@ -46,7 +47,9 @@ export default function RootLayout({
       <body>
         {children}
         <PiedDePage />
-        <BarreNavigation />
+        <Suspense fallback={null}>
+          <NavigationServeur />
+        </Suspense>
         <ServiceWorker />
       </body>
     </html>

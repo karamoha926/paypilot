@@ -389,3 +389,14 @@ body:has(.page-accueil) > footer {
     animation-delay: 0.48s;
   }
 }
+/* Navigation latérale (tablette et ordinateur) : le contenu laisse la place à la barre. */
+@media (min-width: 48rem) {
+  body:has([data-navigation-laterale]) {
+    padding-left: 5rem;
+  }
+}
+@media (min-width: 64rem) {
+  body:has([data-navigation-laterale]) {
+    padding-left: 16rem;
+  }
+}
