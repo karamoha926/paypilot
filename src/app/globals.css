@@ -400,3 +400,34 @@ body:has(.page-accueil) > footer {
     padding-left: 16rem;
   }
 }
+/* Indicateur de chargement : un petit cercle dans le bouton d'envoi pendant l'enregistrement. */
+@keyframes tourner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+button[type="submit"][class~="bg-brand"]:disabled::before,
+button[type="submit"][class~="bg-danger-solid"]:disabled::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.6em;
+  vertical-align: -0.15em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button[type="submit"][class~="bg-brand"]:disabled::before,
+  button[type="submit"][class~="bg-danger-solid"]:disabled::before {
+    animation: tourner 0.7s linear infinite;
+  }
+}
+
+/* Sur ordinateur, les pages en colonne étroite gagnent un peu de largeur. */
+@media (min-width: 64rem) {
+  main > .max-w-xl {
+    max-width: 44rem;
+  }
+}

@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { annulerSortie, sortieDouce } from "@/app/sortie-douce";
 import { remettreAPayer } from "./actions";
+import { useToast } from "@/app/messages/toasts";
 
 export default function BoutonRemettre({
   invoiceId,
@@ -17,6 +18,7 @@ export default function BoutonRemettre({
   const [confirmation, setConfirmation] = useState(false);
   const [erreur, setErreur] = useState("");
   const [enCours, demarrer] = useTransition();
+  const { afficher } = useToast();
 
   function confirmer() {
     setErreur("");
@@ -29,6 +31,8 @@ export default function BoutonRemettre({
         annulerSortie(carte);
         setErreur(resultat.message);
         setConfirmation(false);
+      } else {
+        afficher("succes", resultat.message || "Facture remise à payer.");
       }
       router.refresh();
     });

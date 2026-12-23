@@ -1,12 +1,20 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { useToast } from "@/app/messages/toasts";
 import { enregistrerPrenom, type EtatPrenom } from "./actions-profil";
 
 const ETAT_INITIAL: EtatPrenom = { message: "", ok: false, envoi: 0, valeur: null };
 
 export default function FormulairePrenom({ prenomActuel }: { prenomActuel: string }) {
   const [etat, action, enCours] = useActionState(enregistrerPrenom, ETAT_INITIAL);
+  const { afficher } = useToast();
+
+  // Le succès s'affiche en notification ; les erreurs restent sous le champ.
+  useEffect(() => {
+    if (etat.envoi > 0 && etat.ok) afficher("succes", etat.message);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [etat.envoi]);
 
   return (
     <form action={action} className="space-y-3">
@@ -26,13 +34,8 @@ export default function FormulairePrenom({ prenomActuel }: { prenomActuel: strin
           className="h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-base text-ink placeholder:text-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
         />
       </div>
-      {etat.message && (
-        <p
-          role={etat.ok ? "status" : "alert"}
-          className={`rounded-xl px-4 py-3 text-base ${
-            etat.ok ? "bg-brand-soft text-brand-text" : "bg-danger-soft text-danger"
-          }`}
-        >
+      {etat.message && !etat.ok && (
+        <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-base text-danger">
           {etat.message}
         </p>
       )}

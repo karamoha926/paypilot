@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icone, type NomIcone } from "@/app/icone";
 import type { ReactNode } from "react";
 import { formatCents } from "@/lib/money";
 import { libelleRetard } from "@/lib/invoices/dates";
@@ -31,22 +32,41 @@ const TON: Record<Ton, string> = {
   warning: "text-warning",
 };
 
+const FOND_ICONE: Record<Ton, string> = {
+  neutre: "bg-subtle text-muted",
+  danger: "bg-danger-soft text-danger",
+  brand: "bg-brand-soft text-brand-text",
+  warning: "bg-warning-soft text-warning",
+};
+
 export function CarteChiffre({
   libelle,
   detail,
   href,
+  icone,
   ton = "neutre",
   children,
 }: {
   libelle: string;
   detail?: string;
   href?: string;
+  icone?: NomIcone;
   ton?: Ton;
   children: ReactNode;
 }) {
   const contenu = (
     <>
-      <p className="text-sm font-medium text-muted">{libelle}</p>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-sm font-medium text-muted">{libelle}</p>
+        {icone ? (
+          <span
+            aria-hidden="true"
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${FOND_ICONE[ton]}`}
+          >
+            <Icone nom={icone} className="h-4 w-4" />
+          </span>
+        ) : null}
+      </div>
       <p className={`mt-1 text-lg font-bold tracking-tight sm:text-2xl ${TON[ton]}`}>
         {children}
       </p>

@@ -5,6 +5,9 @@ import "./globals.css";
 import ServiceWorker from "./service-worker";
 import NavigationServeur from "./navigation/navigation-serveur";
 import PiedDePage from "./pied-de-page";
+import { ToastProvider } from "./messages/toasts";
+import MessageUrl from "./messages/message-url";
+import BarreProgression from "./messages/barre-progression";
 import { DESCRIPTION, NOM_PRODUIT } from "@/lib/marque";
 import { construireScriptTheme } from "@/lib/theme";
 
@@ -45,12 +48,18 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: construireScriptTheme() }} />
       </head>
       <body>
-        {children}
-        <PiedDePage />
-        <Suspense fallback={null}>
-          <NavigationServeur />
-        </Suspense>
-        <ServiceWorker />
+        <ToastProvider>
+          {children}
+          <PiedDePage />
+          <Suspense fallback={null}>
+            <NavigationServeur />
+          </Suspense>
+          <ServiceWorker />
+          <BarreProgression />
+          <Suspense fallback={null}>
+            <MessageUrl />
+          </Suspense>
+        </ToastProvider>
       </body>
     </html>
   );

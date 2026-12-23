@@ -12,6 +12,8 @@ import {
   pluriel,
 } from "@/lib/dashboard/situation";
 import { chargerDonneesTableau } from "./donnees";
+import { calculerToutesLesSeries } from "@/lib/dashboard/encaissements";
+import GraphiqueEncaissements from "./graphique-encaissements";
 import {
   BOUTON_PRINCIPAL,
   BOUTON_SECONDAIRE,
@@ -67,6 +69,7 @@ export default async function TableauDeBord({
 
   const aujourdhui = todayInParis();
   const situation = calculerSituation(donnees.factures, aujourdhui);
+  const series = calculerToutesLesSeries(donnees.factures, aujourdhui);
   const { aRelancer, reprises } = construireListes(donnees.relances, aujourdhui);
   const actions = construireActions({
     situation,
@@ -116,6 +119,7 @@ export default async function TableauDeBord({
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <CarteChiffre
               libelle="Total à encaisser"
+              icone="euro"
               href="/factures"
               detail={
                 situation.retardCount > 0
@@ -128,6 +132,7 @@ export default async function TableauDeBord({
 
             <CarteChiffre
               libelle="Factures en retard"
+              icone="retard"
               href="/factures"
               ton={situation.retardCount > 0 ? "danger" : "neutre"}
               detail={
@@ -141,6 +146,7 @@ export default async function TableauDeBord({
 
             <CarteChiffre
               libelle="Encaissé ce mois-ci"
+              icone="encaisse"
               href="/factures/payees"
               ton="brand"
               detail={`${pluriel(situation.encaisseMoisCount, "facture")} payée${situation.encaisseMoisCount > 1 ? "s" : ""}`}
@@ -150,6 +156,7 @@ export default async function TableauDeBord({
 
             <CarteChiffre
               libelle="Fournisseurs à payer"
+              icone="camion"
               href="/factures"
               ton={situation.aPayerRetardCount > 0 ? "warning" : "neutre"}
               detail={
@@ -165,6 +172,7 @@ export default async function TableauDeBord({
 
             <CarteChiffre
               libelle="Factures impayées"
+              icone="impayees"
               href="/factures"
               detail={
                 situation.retardCount > 0
@@ -177,6 +185,7 @@ export default async function TableauDeBord({
 
             <CarteChiffre
               libelle="Factures payées"
+              icone="payees"
               href="/factures/payees"
               detail={`dont ${situation.encaisseMoisCount} ce mois-ci`}
             >
@@ -185,6 +194,7 @@ export default async function TableauDeBord({
 
             <CarteChiffre
               libelle="Relances à effectuer aujourd’hui"
+              icone="envoi"
               href="#relances"
               ton={aRelancer.length > 0 ? "warning" : "neutre"}
               detail={
@@ -198,6 +208,7 @@ export default async function TableauDeBord({
 
             <CarteChiffre
               libelle="Prochaine échéance"
+              icone="echeance"
               href="#echeances"
               detail={
                 prochaine
@@ -210,6 +221,8 @@ export default async function TableauDeBord({
                 : "—"}
             </CarteChiffre>
           </div>
+
+          <GraphiqueEncaissements series={series} />
 
           <div className="grid gap-5 lg:grid-cols-3">
             <div className="space-y-5 lg:col-span-2">

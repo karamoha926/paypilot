@@ -3,6 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import { annulerSortie, sortieDouce } from "@/app/sortie-douce";
 import { marquerPayee } from "./actions";
+import { useToast } from "@/app/messages/toasts";
 
 export default function BoutonPayee({
   invoiceId,
@@ -15,6 +16,7 @@ export default function BoutonPayee({
   const [confirmation, setConfirmation] = useState(false);
   const [erreur, setErreur] = useState("");
   const [enCours, demarrer] = useTransition();
+  const { afficher } = useToast();
 
   function confirmer() {
     setErreur("");
@@ -27,6 +29,8 @@ export default function BoutonPayee({
         annulerSortie(carte);
         setErreur(resultat.message);
         setConfirmation(false);
+      } else {
+        afficher("succes", resultat.message || "Facture marquée comme payée.");
       }
     });
   }
