@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { lireTout } from "@/lib/supabase/lire-tout";
 import { construireExport, nomFichierExport } from "@/lib/compte/export";
+import { lirePrenom } from "@/lib/dashboard/situation";
 
 export async function GET() {
   const supabase = await createClient();
@@ -63,7 +64,18 @@ export async function GET() {
     const exporteLe = new Date().toISOString();
     const corps = JSON.stringify(
       construireExport(
-        { entreprise, contacts, factures, relances, modeles, verifications },
+        {
+          compte: {
+            email: auth.user.email ?? null,
+            prenom: lirePrenom(auth.user.user_metadata),
+          },
+          entreprise,
+          contacts,
+          factures,
+          relances,
+          modeles,
+          verifications,
+        },
         exporteLe
       ),
       null,

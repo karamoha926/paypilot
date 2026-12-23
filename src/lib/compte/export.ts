@@ -4,6 +4,7 @@ import { NOM_PRODUIT } from "@/lib/marque";
 
 export type DonneesExport = {
   entreprise: Record<string, unknown> | null;
+  compte?: { email: string | null; prenom: string | null } | null;
   contacts: unknown[];
   factures: unknown[];
   relances: unknown[];
@@ -25,6 +26,7 @@ export function construireExport(donnees: DonneesExport, exporteLe: string) {
       verifications_quotidiennes: donnees.verifications.length,
     },
     entreprise: donnees.entreprise,
+    compte: donnees.compte ?? null,
     contacts: donnees.contacts,
     factures: donnees.factures,
     relances: donnees.relances,

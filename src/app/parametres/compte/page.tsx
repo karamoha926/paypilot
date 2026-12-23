@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formaterQuand } from "@/lib/invoices/historique";
 import SuppressionCompte from "./suppression-compte";
 import ChoixTheme from "@/app/theme/choix-theme";
+import FormulairePrenom from "./formulaire-prenom";
+import { lirePrenom } from "@/lib/dashboard/situation";
 
 const CARTE = "rounded-2xl bg-surface p-5 shadow-sm";
 const BOUTON_SECONDAIRE =
@@ -65,6 +67,19 @@ async function Contenu() {
           </button>
         </form>
       </div>
+
+      <section className={CARTE}>
+        <h2 className="text-xl font-bold text-ink">Mon profil</h2>
+        <p className="mt-2 text-base text-muted">
+          Votre prénom s’affiche dans le message d’accueil et dans le menu. Il
+          est facultatif.
+        </p>
+        <div className="mt-4">
+          <FormulairePrenom
+            prenomActuel={lirePrenom(auth.user.user_metadata) ?? ""}
+          />
+        </div>
+      </section>
 
       <section className={CARTE}>
         <h2 className="text-xl font-bold text-ink">Apparence</h2>

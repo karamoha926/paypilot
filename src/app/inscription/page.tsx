@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { validerPrenom } from "@/lib/compte/prenom";
 import { VERSION_CONDITIONS } from "@/lib/conditions";
 import Logo from "../logo";
 
@@ -34,6 +35,7 @@ function traduireErreur(message: string): string {
 export default function InscriptionPage() {
   const router = useRouter();
   const [entreprise, setEntreprise] = useState("");
+  const [prenom, setPrenom] = useState("");
   const [email, setEmail] = useState("");
   const [motDePasse, setMotDePasse] = useState("");
   const [erreur, setErreur] = useState("");
@@ -49,6 +51,12 @@ export default function InscriptionPage() {
       setErreur("Indiquez le nom de votre entreprise.");
       return;
     }
+    const prenomControle = validerPrenom(prenom);
+    if (!prenomControle.ok) {
+      setErreur(prenomControle.message);
+      return;
+    }
+
     if (motDePasse.length < 8) {
       setErreur("Le mot de passe doit contenir au moins 8 caractères.");
       return;
@@ -67,6 +75,7 @@ export default function InscriptionPage() {
       options: {
         data: {
           company_name: entreprise.trim(),
+          ...(prenomControle.valeur !== "" ? { first_name: prenomControle.valeur } : {}),
           accepted_terms: true,
           terms_version: VERSION_CONDITIONS,
         },
@@ -127,6 +136,25 @@ export default function InscriptionPage() {
         </p>
 
         <form onSubmit={envoyer} className="mt-6 space-y-4">
+          <div>
+            <label
+              htmlFor="prenom"
+              className="mb-1 block text-sm font-semibold text-ink"
+            >
+              Votre prénom (facultatif)
+            </label>
+            <input
+              id="prenom"
+              type="text"
+              autoComplete="given-name"
+              maxLength={40}
+              value={prenom}
+              onChange={(e) => setPrenom(e.target.value)}
+              placeholder="Ex. Thomas"
+              className={champ}
+            />
+          </div>
+
           <div>
             <label
               htmlFor="entreprise"

@@ -75,7 +75,7 @@ export const PRESTATAIRES: Prestataire[] = [
   },
 ];
 
-export const DATE_MISE_A_JOUR = "26/11/2026";
+export const DATE_MISE_A_JOUR = "22/12/2026";
 
 /** La liste de ce qui reste à compléter avant l'ouverture à de vraies entreprises. */
 export function champsManquants(

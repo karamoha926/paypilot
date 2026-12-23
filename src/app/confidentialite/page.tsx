@@ -34,8 +34,7 @@ export default function Confidentialite() {
       <Section titre="Quelles données sont enregistrées ?">
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <strong>Votre compte :</strong> adresse email, nom de votre
-            entreprise, mot de passe (non conservé en clair).
+            <strong>Votre compte :</strong> adresse email, nom de votre entreprise, prénom (facultatif), mot de passe (non conservé en clair).
           </li>
           <li>
             <strong>Vos factures :</strong> numéro, montant, dates d’émission et
