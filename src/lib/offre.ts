@@ -32,7 +32,7 @@ export type AccesEssai = "inscription" | "invitation";
 export const ACCES_ESSAI: AccesEssai = "inscription";
 
 /** Tarif envisagé après l'essai : à confirmer. "precision" peut valoir "HT" ou "TTC". */
-export const PRIX_PREVU = { montant: "49 €", periode: "par mois", precision: "" };
+export const PRIX_PREVU = { montant: "24,99 €", periode: "par mois", precision: "" };
 
 export type Cta = { libelle: string; libelleCourt: string; href: string };
 
@@ -206,6 +206,8 @@ export const PLANS: readonly Plan[] = [
     mention: "Tarif prévu après la phase de test, à confirmer avant le lancement.",
     points: [
       "Tout ce que contient l’essai",
+      "14 jours d’essai gratuit",
+      "Jusqu’à 150 factures par mois",
       "Hébergement de production avec sauvegardes (prévu)",
     ],
     disponible: false,

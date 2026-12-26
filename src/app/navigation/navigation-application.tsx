@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import Logo from "@/app/logo";
+import { useToast } from "@/app/messages/toasts";
+import Cloche from "@/app/notifications/cloche";
+import { useNotifications } from "@/app/notifications/liste";
+import { demarrer, ecouterNouvelles } from "@/app/notifications/magasin";
+import { pluriel } from "@/lib/dashboard/situation";
 import {
   ONGLETS_MOBILE,
   cleActive,
@@ -13,6 +19,7 @@ import {
   ongletActif,
   type ElementNavigation,
 } from "@/lib/navigation";
+import { libelleBadge } from "@/lib/notifications/rendu";
 import { IconeNavigation } from "./icones";
 
 type Props = {
@@ -28,14 +35,7 @@ const BASE_RUBRIQUE =
 function MarqueLogo() {
   return (
     <svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36">
-      <rect
-        width="40"
-        height="40"
-        rx="10"
-        fill="#0f1f3d"
-        stroke="rgb(148 163 184 / 0.35)"
-        strokeWidth="1.5"
-      />
+      <rect width="40" height="40" rx="10" fill="#0f1f3d" stroke="rgb(148 163 184 / 0.35)" strokeWidth="1.5" />
       <circle cx="20" cy="20" r="10" fill="#059669" />
       <text
         x="20"
@@ -49,6 +49,24 @@ function MarqueLogo() {
         €
       </text>
     </svg>
+  );
+}
+
+/** La pastille rouge sur l'icône de la rubrique Notifications. */
+function PastilleNonLues() {
+  const { nonLues } = useNotifications();
+  const texte = libelleBadge(nonLues);
+  if (!texte) return null;
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-solid px-1 text-[10px] font-bold leading-none text-white"
+      >
+        {texte}
+      </span>
+      <span className="sr-only">, {pluriel(nonLues, "non lue")}</span>
+    </>
   );
 }
 
@@ -76,12 +94,13 @@ function Rubrique({ e, actif }: { e: ElementNavigation; actif: boolean }) {
       title={e.libelle}
       aria-current={actif ? "page" : undefined}
       className={`${BASE_RUBRIQUE} ${
-        actif
-          ? "bg-brand-soft text-brand-text"
-          : "text-muted hover:bg-canvas hover:text-ink"
+        actif ? "bg-brand-soft text-brand-text" : "text-muted hover:bg-canvas hover:text-ink"
       }`}
     >
-      <IconeNavigation nom={e.cle} className="h-5 w-5 shrink-0" />
+      <span className="relative shrink-0">
+        <IconeNavigation nom={e.cle} className="h-5 w-5" />
+        {e.cle === "notifications" && <PastilleNonLues />}
+      </span>
       <span className="hidden lg:inline">{e.libelle}</span>
       <span className="sr-only lg:hidden">{e.libelle}</span>
     </Link>
@@ -90,6 +109,18 @@ function Rubrique({ e, actif }: { e: ElementNavigation; actif: boolean }) {
 
 export default function NavigationApplication({ prenom, entreprise, email }: Props) {
   const chemin = usePathname();
+  const { afficher } = useToast();
+
+  // Démarre le suivi des notifications ; les importantes qui arrivent s'affichent aussi en message.
+  useEffect(() => {
+    demarrer();
+    return ecouterNouvelles((n) => {
+      if (n.niveau === "important") {
+        afficher(n.ton === "danger" ? "erreur" : "info", `${n.titre}. ${n.texte}`);
+      }
+    });
+  }, [afficher]);
+
   if (!navigationVisible(chemin)) return null;
 
   const cle = cleActive(chemin);
@@ -105,12 +136,23 @@ export default function NavigationApplication({ prenom, entreprise, email }: Pro
 
   return (
     <>
+      {/* ---------- Téléphone : barre du haut avec la cloche ---------- */}
+      <header
+        data-barre-haute="true"
+        className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between border-b border-line bg-surface px-4 md:hidden"
+      >
+        <Link href="/" aria-label="Paypilot, tableau de bord">
+          <Logo taille={28} />
+        </Link>
+        <Cloche />
+      </header>
+
       {/* ---------- Tablette et ordinateur : barre latérale ---------- */}
       <aside
         data-navigation-laterale="true"
         className="fixed inset-y-0 left-0 z-30 hidden w-20 flex-col border-r border-line bg-surface md:flex lg:w-64"
       >
-        <div className="flex h-16 shrink-0 items-center justify-center px-4 lg:justify-start">
+        <div className="flex shrink-0 flex-col items-center gap-1 px-3 py-3 lg:h-16 lg:flex-row lg:justify-between lg:gap-0 lg:py-0 lg:pl-4 lg:pr-3">
           <Link href="/" aria-label="Paypilot, tableau de bord">
             <span className="hidden lg:block">
               <Logo taille={32} />
@@ -119,6 +161,7 @@ export default function NavigationApplication({ prenom, entreprise, email }: Pro
               <MarqueLogo />
             </span>
           </Link>
+          <Cloche />
         </div>
 
         <nav aria-label="Navigation principale" className="flex-1 overflow-y-auto px-3 pb-3">

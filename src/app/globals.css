@@ -431,3 +431,12 @@ button[type="submit"][class~="bg-danger-solid"]:disabled::before {
     max-width: 44rem;
   }
 }
+/* Téléphone : la barre du haut (cloche) laisse sa place au contenu. */
+@media (max-width: 47.999rem) {
+  body:has([data-barre-haute]) {
+    padding-top: 3.5rem;
+  }
+  body:has([data-barre-haute]) main {
+    min-height: calc(100dvh - 3.5rem);
+  }
+}

@@ -1,5 +1,5 @@
 -- Empreinte du schema : a lancer dans l'editeur SQL de CHAQUE projet, puis a comparer.
--- Valeurs attendues : colonnes 57, regles_rls 18, nombre_index 18, tables_rls 6, declencheur 1.
+-- Valeurs attendues : colonnes 64, regles_rls 20, nombre_index 22, tables_rls 7, declencheur 1.
 select
   (select count(*) from information_schema.columns
      where table_schema = 'public') as colonnes,

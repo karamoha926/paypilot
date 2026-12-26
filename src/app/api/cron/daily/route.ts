@@ -24,6 +24,18 @@ export async function GET(request: Request) {
 
     const preparation = await executerTacheQuotidienne(admin, today);
 
+    // Notifications d'échéance du jour et nettoyage des anciennes : sans effet sur le reste en cas d'échec.
+    try {
+      const { error: erreurNotifications } = await admin.rpc("maintenance_notifications", {
+        p_jour: today,
+      });
+      if (erreurNotifications) {
+        console.error("Erreur des notifications :", erreurNotifications.code ?? "inconnue");
+      }
+    } catch {
+      console.error("Erreur des notifications : appel impossible.");
+    }
+
     // Le récapitulatif est indépendant de la préparation : s'il échoue,
     // les relances préparées restent valables.
     let recaps: ResumeRecaps | { erreur: string };

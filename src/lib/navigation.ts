@@ -35,7 +35,7 @@ export const ELEMENTS_NAVIGATION: readonly ElementNavigation[] = [
   { cle: "relances", libelle: "Relances", href: "/relances", disponible: true, groupe: "principal" },
   { cle: "fournisseurs", libelle: "Fournisseurs", href: "/fournisseurs", disponible: true, groupe: "principal" },
   { cle: "statistiques", libelle: "Statistiques", href: "/statistiques", disponible: true, groupe: "principal" },
-  { cle: "notifications", libelle: "Notifications", href: "/notifications", disponible: false, groupe: "compte" },
+  { cle: "notifications", libelle: "Notifications", href: "/notifications", disponible: true, groupe: "compte" },
   { cle: "abonnement", libelle: "Abonnement", href: "/abonnement", disponible: false, groupe: "compte" },
   { cle: "parametres", libelle: "Paramètres", href: "/parametres", disponible: true, groupe: "compte" },
   { cle: "aide", libelle: "Aide et assistance", href: "/aide", disponible: true, groupe: "compte" },
