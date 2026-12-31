@@ -248,7 +248,7 @@ export default function NavigationApplication({ prenom, entreprise, email }: Pro
                       actif ? "text-brand-text" : "text-faint"
                     }`}
                   >
-                    <IconeNavigation nom={t.id} className="h-6 w-6" />
+                    <IconeNavigation nom={t.id === "reglages" ? "tableau" : t.id} className="h-6 w-6" />
                     {t.libelle}
                   </Link>
                 </li>

@@ -36,7 +36,7 @@ export const ELEMENTS_NAVIGATION: readonly ElementNavigation[] = [
   { cle: "fournisseurs", libelle: "Fournisseurs", href: "/fournisseurs", disponible: true, groupe: "principal" },
   { cle: "statistiques", libelle: "Statistiques", href: "/statistiques", disponible: true, groupe: "principal" },
   { cle: "notifications", libelle: "Notifications", href: "/notifications", disponible: true, groupe: "compte" },
-  { cle: "abonnement", libelle: "Abonnement", href: "/abonnement", disponible: false, groupe: "compte" },
+  { cle: "abonnement", libelle: "Abonnement", href: "/abonnement", disponible: true, groupe: "compte" },
   { cle: "parametres", libelle: "Paramètres", href: "/parametres", disponible: true, groupe: "compte" },
   { cle: "aide", libelle: "Aide et assistance", href: "/aide", disponible: true, groupe: "compte" },
 ];
@@ -81,7 +81,7 @@ export const ONGLETS_MOBILE: readonly {
   { id: "accueil", libelle: "Accueil", href: "/" },
   { id: "factures", libelle: "Factures", href: "/factures" },
   { id: "ajouter", libelle: "Ajouter", href: "/factures/nouvelle" },
-  { id: "reglages", libelle: "Réglages", href: "/parametres" },
+  { id: "reglages", libelle: "Menu", href: "/parametres" },
 ];
 
 export function ongletActif(chemin: string): OngletMobile | null {
