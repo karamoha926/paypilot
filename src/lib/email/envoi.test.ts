@@ -38,7 +38,12 @@ function reponse(statut: number, corps: unknown): Response {
 }
 
 function faux(fabrique: () => Response | Promise<Response>) {
-  return vi.fn(async (_url: string, _init: RequestInit) => fabrique());
+  return vi.fn(async (url: string, init: RequestInit) => {
+    // Les paramètres restent typés pour inspecter mock.calls dans les tests.
+    void url;
+    void init;
+    return fabrique();
+  });
 }
 
 describe("lireConfigEnvoi", () => {

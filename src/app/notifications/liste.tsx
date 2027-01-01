@@ -13,9 +13,12 @@ export function useNotifications() {
 function useMaintenant(): number {
   const [maintenant, setMaintenant] = useState(0);
   useEffect(() => {
-    setMaintenant(Date.now());
+    const premier = window.setTimeout(() => setMaintenant(Date.now()), 0);
     const minuterie = window.setInterval(() => setMaintenant(Date.now()), 60_000);
-    return () => window.clearInterval(minuterie);
+    return () => {
+      window.clearTimeout(premier);
+      window.clearInterval(minuterie);
+    };
   }, []);
   return maintenant;
 }

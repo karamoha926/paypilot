@@ -122,6 +122,14 @@ async function Contenu() {
       {h.enCours.length > 0 && (
         <Groupe titre="Envoi en cours" type="autre" elements={h.enCours} vide="" />
       )}
+      {h.aVerifier.length > 0 && (
+        <Groupe
+          titre="À vérifier"
+          type="autre"
+          elements={h.aVerifier}
+          vide=""
+        />
+      )}
       <Groupe
         titre="Envoyées"
         type="envoyee"

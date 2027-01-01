@@ -9,7 +9,6 @@ import { estUuid } from "@/lib/uuid";
 import { getInvoiceTiming, todayInParis } from "@/lib/invoices/dates";
 import { libelleEcheance } from "@/lib/invoices/affichage";
 import {
-  MODELES_PAR_DEFAUT,
   rendreEmail,
   type PalierClient,
 } from "@/lib/reminders/modeles";

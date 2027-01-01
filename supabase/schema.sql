@@ -76,7 +76,7 @@ create table public.reminders (
   invoice_id uuid not null,
   step text not null check (step in ('j_moins_3', 'j_plus_3', 'j_plus_15', 'j_plus_30', 'j_plus_45')),
   status text not null default 'a_valider'
-    check (status in ('a_valider', 'envoi_en_cours', 'envoyee', 'echec', 'annulee')),
+    check (status in ('a_valider', 'envoi_en_cours', 'envoyee', 'echec', 'annulee', 'a_verifier')),
   scheduled_for date not null,
   sent_at timestamptz,
   provider_message_id text,
@@ -85,6 +85,7 @@ create table public.reminders (
   to_email text check (to_email is null or char_length(to_email) <= 320),
   subject text check (subject is null or char_length(subject) <= 300),
   is_test boolean not null default false,
+  envoi_started_at timestamptz,
   foreign key (company_id, invoice_id)
     references public.invoices (company_id, id) on delete cascade,
   unique (invoice_id, step)

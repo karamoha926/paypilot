@@ -35,6 +35,7 @@ export type ElementHistorique = {
 export type HistoriqueRelances = {
   aValider: ElementHistorique[];
   enCours: ElementHistorique[];
+  aVerifier: ElementHistorique[];
   envoyees: ElementHistorique[];
   echecs: ElementHistorique[];
   annulees: ElementHistorique[];
@@ -70,6 +71,10 @@ export function construireHistorique(lignes: LigneHistoriqueBrute[]): Historique
     .filter((l) => l.status === "envoi_en_cours")
     .sort((a, b) => date(b.createdAt) - date(a.createdAt))
     .map((l) => vers(l, l.createdAt));
+  const aVerifier = lignes
+    .filter((l) => l.status === "a_verifier")
+    .sort((a, b) => date(b.createdAt) - date(a.createdAt))
+    .map((l) => vers(l, l.createdAt));
   const envoyees = lignes
     .filter((l) => l.status === "envoyee")
     .sort((a, b) => date(b.sentAt ?? b.createdAt) - date(a.sentAt ?? a.createdAt))
@@ -86,9 +91,16 @@ export function construireHistorique(lignes: LigneHistoriqueBrute[]): Historique
   return {
     aValider,
     enCours,
+    aVerifier,
     envoyees,
     echecs,
     annulees,
-    total: aValider.length + enCours.length + envoyees.length + echecs.length + annulees.length,
+    total:
+      aValider.length +
+      enCours.length +
+      aVerifier.length +
+      envoyees.length +
+      echecs.length +
+      annulees.length,
   };
 }

@@ -85,6 +85,11 @@ describe("construireHistorique", () => {
       ligne("x1", { status: "echec", errorMessage: "Refusé" }),
       ligne("n1", { status: "annulee" }),
       ligne("c1", { status: "envoi_en_cours" }),
+      ligne("av1", {
+        status: "a_verifier",
+        createdAt: "2026-12-20T10:00:00Z",
+        errorMessage: "Envoi interrompu : vérifiez l'historique avant tout renvoi.",
+      }),
       ligne("r1", { step: "j_plus_45", status: "annulee", contactNom: null }),
     ]);
     expect(h.aValider.map((e) => e.id)).toEqual(["v2", "v1"]);
@@ -92,8 +97,10 @@ describe("construireHistorique", () => {
     expect(h.envoyees[1].test).toBe(true);
     expect(h.echecs.map((e) => e.id)).toEqual(["x1"]);
     expect(h.enCours.map((e) => e.id)).toEqual(["c1"]);
+    expect(h.aVerifier.map((e) => e.id)).toEqual(["av1"]);
+    expect(h.aVerifier[0].erreur).toContain("vérifiez");
     expect(h.annulees).toHaveLength(2);
-    expect(h.total).toBe(8);
+    expect(h.total).toBe(9);
     const reprise = h.annulees.find((e) => e.id === "r1");
     expect(reprise?.palier).toBe("Reprise à 45 jours");
     expect(reprise?.nom).toBe("Contact inconnu");

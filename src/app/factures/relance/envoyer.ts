@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { estUuid } from "@/lib/uuid";
 import { getInvoiceTiming, todayInParis } from "@/lib/invoices/dates";
-import { MODELES_PAR_DEFAUT, rendreEmail } from "@/lib/reminders/modeles";
+import { rendreEmail } from "@/lib/reminders/modeles";
 import { palierSuggere } from "@/lib/reminders/palier";
 import { chargerModele } from "@/lib/reminders/modele-entreprise";
 import { envoyerEmail, lireConfigEnvoi } from "@/lib/email/envoi";
